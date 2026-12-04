@@ -4,7 +4,9 @@
      `#sel-modelo`, vistas de agentes `#vista-agentes`, skills, modelos, sesiones y ajustes `#vista-ajustes`).
      Sustituye `__CLAUDIO_TOKEN__` en el servidor por el token de cada arranque. El nombre visible
      del asistente se rellena desde la configuración (`#nombre-activo`, `<title>`), nunca fijo aquí.
-     Estilos: `ui-estilo.css`, sin tocar. Las hojas de `vendor/` (resaltado de código) se sirven en local. -->
+     Estilos: `ui-estilo.css`, sin tocar. Las hojas de `vendor/` (resaltado de código) se sirven en local.
+     En pantallas estrechas (≤760 px) `#btn-lateral` alterna la clase `visible` de `#lateral` (cajón) y
+     `#btn-panel` la de `#derecha`; al elegir una conversación en el cajón, quita `visible`. -->
 <!doctype html>
 <html lang="es">
 <head>
@@ -52,6 +54,7 @@
   <main id="centro" class="tarjeta">
     <section id="vista-chat" class="vista">
       <header class="cab-chat">
+        <button id="btn-lateral" class="ico-btn solo-movil" title="Conversaciones y proyectos"><i data-ico="chat"></i></button>
         <i data-ico="reloj" class="ico-titulo"></i>
         <h1 id="titulo-conv">Nueva conversación</h1><span id="etq-modo" class="etiqueta" hidden></span>
         <button id="renombrar" class="ico-btn peq" title="Renombrar"><i data-ico="lapiz"></i></button>

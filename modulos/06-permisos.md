@@ -26,6 +26,13 @@ abre un menú en la terminal disponible. Modos:
 | `quitar` | Quita solo lo que añadió el script (las reglas ajenas se conservan), el `bypassPermissions` el modo sin confirmaciones y el archivo de sudoers |
 
 - Antes de tocar el archivo de permisos: copia verificada y diff a la vista. Es idempotente.
+- Lo que añade se registra en un archivo **propio** (p. ej. `permisos/registro.json`), no dentro del
+  archivo de configuración del programa: el programa puede reescribirlo y borrar las claves que no
+  conoce (en Kilo CLI la clave de registro desapareció sin causa aclarada: Kilo no borra claves
+  desconocidas, así que pudo quitarla otra edición), y entonces `quitar` ya no sabe qué deshacer. Nada de claves inventadas
+  para activar `bypass`: si el adaptador no documenta el modo sin confirmaciones, ese modo no se ofrece.
+- Ruta del archivo de permisos y usuario de sudoers salen del adaptador y de la Fase 0, no fijos en
+  el script.
 - El nombre del archivo de sudoers se sanea: sin acentos ni espacios.
 - Avisa tras aplicar: hay que abrir una sesión nueva para que relea la configuración. Con M1, el hook
   sigue exigiendo `sudo -A`. Una interfaz que lance el CLI con un modo de permisos explícito manda sobre

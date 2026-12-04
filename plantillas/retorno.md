@@ -33,6 +33,28 @@
 
 Capacidades degradadas y plan B usado:
 
+## Capacidades comprobadas
+
+<!-- Tabla resumen de plantillas/cuestionario-capacidades.md (Fase 9, punto 2b). Mismos Id en todos los
+     retornos. Si se omitió: «omitido por el usuario». -->
+
+| Id | Capacidad | Resultado (una línea) | Estado | ¿Coincide con el adaptador? |
+|---|---|---|---|---|
+| C1 | Versión y detección | | | |
+| C2 | Ayuda | | | |
+| C3 | No interactivo | | | |
+| C4 | Permisos sin interfaz | | | |
+| C5 | Sesiones | | | |
+| C6 | Modelos | | | |
+| C7 | Esquema de configuración | | | |
+| C8 | Instrucciones locales | | | |
+| C9 | Skills | | | |
+| C10 | Agentes propios | | | |
+| C11 | Reescritura de ajustes | | | |
+| C12 | Hooks y línea de estado | | | |
+| C13 | Compactado | | | |
+| C14 | Restauración | | | |
+
 ## Problemas que el kit no tenía previstos
 
 | Archivo y paso del kit | Qué decía | Qué pasó | Cambio propuesto |

@@ -1,5 +1,81 @@
 # CAMBIOS
 
+## v3.6
+
+- **Hallazgos de la segunda prueba con retorno** (mismo entorno):
+  - C1 volcaba con `env` los valores de las variables del programa, entre ellas un token de sesión, al
+    archivo de parciales; ahora solo lista nombres, y la Fase 9 revisa también ese archivo.
+  - La copia previa del cuestionario copiaba `<CONFIG>` entera, con la credencial; ahora copia solo lo que
+    compara C14.
+  - Fase 1: si la carpeta de Documentos no existe, se dice al recomendar `{{PROYECTOS}}`.
+  - Fase 5: texto exacto para pedir al usuario que confirme la línea de estado.
+- **Hallazgos de la prueba de instalación de v3.6** (carpeta aislada, Claude Code, retorno en local con
+  cuestionario):
+  - C14 comparaba toda `<CONFIG>` y nunca podía salir vacío; ahora compara solo lo que instala el kit.
+  - C7 tiene ya la URL del esquema en el adaptador de Claude Code (verificada; el esquema no trae
+    `autoCompactWindow`) y admite `NO APLICA` si un programa no publica esquema.
+  - C11: la regla «permitir siempre» se marca «solo interactivo» si no hay sesión interactiva.
+  - Fase 0: el archivo de progreso es la única excepción a «no crees nada».
+  - Fase 5: sin sesión interactiva, la línea de estado queda instalada y se pide confirmarla en la
+    primera tarea.
+  - Fase 6: no se crea una carpeta de Escritorio que no existe; un lanzador ajeno en el PATH se respeta
+    si pasa la aceptación (también en el adaptador de Claude Code).
+
+- **`PROBADO.md`**: matriz de dónde se ha probado el kit (sistema, arquitectura, perfil, programa y
+  versión, fuente) a partir de los retornos y de las pruebas del mantenedor, con resumen por programa
+  y lo que nunca se ha probado. `aportaciones/README.md` lleva ahora la lista de lo que se actualiza al
+  aceptar un retorno. Corregido el estado de opencode, que seguía como «sin probar» en su adaptador y en
+  los README pese a dos retornos (v2.0.31 en Termux y v2.3.2 en Armbian).
+
+- **Cuestionario de capacidades** (`plantillas/cuestionario-capacidades.md`, Fase 9 punto 2b): 14
+  comprobaciones con identificador fijo (C1–C14) que el retorno recorre en la máquina y resume en la
+  sección nueva «Capacidades comprobadas», para comparar programas y corregir adaptadores con datos
+  reales. Sale del cuestionario hecho a Kilo CLI, con dos correcciones: la prueba de instrucciones
+  locales no nombra los archivos ni deja usar herramientas (si los lee, no cuenta), y la restauración
+  compara con la copia hecha antes de empezar.
+
+- **M9 Publicar y posicionar en GitHub** (`modulos/09-github.md`): skills `github-repo-nuevo` (de carpeta
+  local a repo, con plan y confirmación antes de tocar GitHub) y `github-posicionamiento` (auditoría,
+  competencia, descripción/topics/README, lanzamiento y medición, sin estrellas compradas).
+- **Revisor determinista** (`plantillas/revisar-repo.sh`): bloquea secretos, datos personales y archivos
+  enormes en el índice antes del primer push. Bash 3.2+, sin `mapfile` ni `stat -c`.
+- **Adaptador Kilo CLI** (`adaptadores/kilo.md`), desde el primer retorno real (Ubuntu live): términos,
+  capacidades y aviso de patrones `allow` demasiado amplios en `permission.bash`. Con un cuestionario
+  en la misma máquina (Kilo 7.8.40): `kilo run --format json` como modo no interactivo, `--session`
+  para reanudar, `-m`/`--variant`, variables `KILO*`; `kilo run` no pide permiso para lo no permitido,
+  así que M4 no se ofrece y las pruebas van en carpeta desechable.
+  Segunda tanda: skills en `~/.config/kilo/skills/<n>/SKILL.md` y subagentes en
+  `~/.config/kilo/agents/<n>.md` (verificados), Kilo conserva claves y comentarios de `kilo.jsonc`;
+  hooks, línea de estado y compactado sin evidencia.
+- **Fase 0**: comprueba que la carpeta de `xdg-user-dir` existe (live en un idioma usada en otro),
+  detecta `pip`/`venv` ausentes y anota el disco libre (aviso por debajo de 2 GB).
+- **Fase 6**: disco libre antes de módulos que descargan (pregunta si quedaría menos de 1 GB); accesos
+  directos en la carpeta que muestra el escritorio.
+- **M2**: Chromium de Playwright en el venv cuando el gestor de paquetes no puede instalar Chromium
+  (Snap en live/contenedores); `pip`/`venv` primero si faltan.
+- **M6**: registro de lo añadido en un archivo propio (el programa puede reescribir su configuración y
+  borrar claves desconocidas), sin claves inventadas para `bypass`, sin rutas ni usuario fijos.
+
+- **Retornos #6, #7 y #8** (actualizaciones v3.2→v3.4 en Windows 11 gestionado y Ubuntu 26.04, y
+  v3.4→v3.5 en Ubuntu 26.04, los tres con Claude Code):
+  - `actualizar.md`: detecta perfil y equipo gestionado si el registro no los tiene; las plantillas que
+    declara el MANIFIESTO (`ui-*`, `revisar-repo.sh`) no disparan la alarma de «código en el kit»;
+    copia por archivo (`.antes-vX.Y`) para actualizaciones pequeñas; reinicio de un servicio del que
+    depende la sesión con un proceso desacoplado que comprueba y vuelve atrás solo.
+  - Fase 1 y plantilla de instrucciones: «uso de la máquina» dice si la gestiona una organización.
+  - `promptinicial.md` y Fase 9: el nombre de host puede llevar el del usuario; en el retorno pasa a
+    `<equipo>`.
+  - Adaptador Claude Code: la prueba de una skill usa `--allowedTools Skill` y `< /dev/null` (sin la
+    herramienta, `-p` solo ve la descripción); en Windows, la app de escritorio y el CLI comparten
+    nombre de proceso.
+  - M4: escritura atómica con temporal único y prueba concurrente; el token en scripts de salud;
+    subagente de construcción en primer plano dentro de una interfaz; pruebas con puerto y datos
+    fijados en cada orden. Plantillas: a ≤760 px, botón `#btn-lateral` que abre la barra lateral como
+    cajón, botón de enviar sin recortar y panel derecho con fondo (comprobado con capturas a 360,
+    1000 y 1300 px).
+  - Lo aplicado sale de lo que consta en los informes; aquí solo se ha reproducido la prueba de skills
+    en `claude -p` y el arreglo de las plantillas.
+
 ## v3.5
 
 Origen: los informes de retorno de las propuestas #3 (actualización v3.4 en Android/Termux) y #5

@@ -27,6 +27,12 @@ cualquier página sin improvisar un script cada vez.
   Node.
   - Si hay Chrome/Chromium del sistema, úsalo en vez de descargar otro navegador.
   - Si hay que descargar uno, la descarga va desacoplada con log.
+  - Si el gestor de paquetes no puede instalar Chromium (en Ubuntu el paquete `chromium-browser` es un
+    envoltorio de Snap, que no funciona en muchas live ni contenedores), usa el Chromium de Playwright
+    (`python -m playwright install chromium` dentro del venv; ~150-300 MB en la caché del usuario, más
+    `playwright install-deps` con elevación si faltan bibliotecas). Comprueba antes el disco libre.
+  - Si faltan `pip`/`venv` (Fase 0), se instalan primero (`python3-pip python3-venv`, en la misma
+    elevación que el resto).
 - **Sistemas de archivos sin enlaces simbólicos ni permisos** (exFAT, FAT, NTFS):
   - el venv va en la carpeta personal, fuera del proyecto;
   - para copiar, `cp -r --no-preserve=mode,ownership` o `rsync -rt` (`cp -a` y `rsync -a` fallan allí);

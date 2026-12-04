@@ -19,10 +19,16 @@ preguntarlos.
 | M6 Permisos ampliados | `modulos/06-permisos.md` | todos | Nunca recomendado, salvo equipo dedicado a reparar otros |
 | M7 Modelo local pequeño | `modulos/07-modelo-local.md` | linux, macos, windows (necesita M4) | Solo si M4 hablará con un modelo local de 1-4B |
 | M8 Agentes avanzados | `modulos/08-agentes-avanzados.md` | todos | Uso intensivo de desarrollo o de delegación |
+| M9 Publicar y posicionar en GitHub | `modulos/09-github.md` | todos | Si publica proyectos en GitHub (o lo hará) |
 
 En un equipo virgen, M5 va primero porque sus hallazgos (sistema sin soporte, poca RAM, sin
 escritorio) cambian qué otros encajan. En un **equipo gestionado** (Fase 0), dilo al ofrecer M1, M5 y
 M6: lo corporativo no se toca.
+
+**Disco**: antes de instalar módulos que descargan (M2 con navegador propio, M4, M7), mira el disco libre
+real (`df -h` de la carpeta personal y de la de proyectos). Si lo que se va a descargar deja menos de
+1 GB libre, dilo con las cifras y pregunta antes de seguir: un disco lleno a mitad de instalación deja
+venvs y cachés rotos.
 
 Para cada módulo elegido:
 1. Lee **solo** su archivo.
@@ -44,6 +50,9 @@ de sitio con una actualización (típico con npm/nvm), todo eso deja de funciona
 - Si no hay una ruta fija que se mantenga sola, crea en `~/.local/bin/<CLI>` un lanzador que busque la
   versión más reciente instalada (nativa o npm, con o sin nvm) y la ejecute sin depender del PATH
   interactivo, guardando antes lo que hubiera.
+- Si `command -v <CLI>` ya es un script lanzador que no creó el kit (de otra herramienta o del
+  usuario), no lo sustituyas ni instales otra versión por encima: comprueba que pasa la orden de
+  aceptación, anota la ruta y qué binario ejecuta, y sigue.
 - Nunca `curl | sh`: un instalador se descarga a un archivo, se revisa y se ejecuta.
 
 Aceptación: `env -i HOME=$HOME PATH=/usr/bin:/bin ~/.local/bin/<CLI> --version` funciona (o la ruta
@@ -57,6 +66,10 @@ En el Escritorio (`xdg-user-dir DESKTOP`): un acceso "<nombre> CLI" que abre `<C
 terminal con la carpeta de proyectos como directorio de trabajo y, si M4 está instalado, otro que
 abre la interfaz.
 
+- Si en la Fase 0 `xdg-user-dir DESKTOP` y la carpeta que muestra el escritorio no coincidían, crea el
+  acceso en la que muestra el escritorio y pide al usuario que confirme que lo ve.
+- Si la carpeta del Escritorio no existe, no la crees (el escritorio no la mostraría): omite el acceso,
+  anótalo como `omitido (no hay carpeta de Escritorio)` y dilo en el informe.
 - Ruta absoluta del ejecutable, sin fijar una versión concreta; directorio de trabajo explícito.
 - Márcalos como de confianza si el escritorio lo exige.
 - Antes, mira los accesos que ya haya: si alguno ya abre el asistente o la interfaz, no crees un

@@ -3,7 +3,8 @@
 Necesitas: {{ASISTENTE}} (un nombre propio para el asistente, una identidad; no el nombre del
 programa a secas, así que no lo ofrezcas como opción), {{USUARIO}} (cómo dirigirte a mí),
 {{IDIOMA}}, {{DOMINIO}} (a qué me dedico y para qué lo usaré), {{USO_MAQUINA}}
-(exclusiva mía y local, compartida o accedida en remoto) y las tecnologías o formas de
+(exclusiva mía y local, compartida o accedida en remoto; si la Fase 0 detectó un **equipo
+gestionado**, dilo también: «exclusiva mía, pero gestionada por mi organización») y las tecnologías o formas de
 trabajar que no quiero que uses nunca.
 
 - **Instalación previa** (cualquier versión anterior, también la v1): el nombre que ya tiene
@@ -18,6 +19,7 @@ trabajar que no quiero que uses nunca.
   candidatas. En el informe final, di qué nombres se han conservado y de dónde salen.
 - **Virgen**: pregúntamelos todos, en una o dos rondas de preguntas con opciones cuando
   tenga sentido. `{{PROYECTOS}}`: ofrece como recomendada `<Documentos>/Proyectos` (Documentos
-  resuelto con `xdg-user-dir`) y deja que elija otra.
+  resuelto con `xdg-user-dir`) y deja que elija otra. Si esa carpeta de Documentos no existe, dilo al
+  recomendarla: se creará junto con la de proyectos.
 
 {{FECHA}} es la fecha de hoy. No dejes ningún placeholder sin rellenar en los archivos finales.

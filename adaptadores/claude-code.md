@@ -16,7 +16,7 @@ skills, statusline, cli-reference, headless).
 | `<CONFIG>` | `~/.claude` |
 | `<INSTRUCCIONES>` | `~/.claude/CLAUDE.md` |
 | `<INSTR_LOCAL>` | `CLAUDE.md` |
-| `<AJUSTES>` | `~/.claude/settings.json` (JSON; `settings.local.json` para lo local) |
+| `<AJUSTES>` | `~/.claude/settings.json` (JSON; `settings.local.json` para lo local). Esquema: `https://json.schemastore.org/claude-code-settings.json` (lo cita la documentación de ajustes; redirige a `www.schemastore.org`, usa `curl -L`). Puede ir por detrás del programa: en diciembre de 2026 no incluía `autoCompactWindow`, que sí funciona |
 | `<AGENTES>` | `~/.claude/agents/<nombre>.md` |
 | `<SKILLS>` | `~/.claude/skills/<nombre>/SKILL.md` |
 | `<NO_INTERACTIVO>` | `claude -p "<encargo>" --output-format stream-json --verbose` |
@@ -56,6 +56,8 @@ skills, statusline, cli-reference, headless).
 
 - Mira cómo está instalado (`command -v claude`, `readlink` del ejecutable).
 - **Nativo** (`~/.local/bin/claude` enlaza a `~/.local/share/claude/versions/…`): no hagas nada.
+- **Script lanzador ajeno al kit** (`~/.local/bin/claude` es un script de shell): no lo sustituyas;
+  si pasa la orden de aceptación de la Fase 6, anota su ruta y el binario que ejecuta, y sigue.
 - **npm/nvm u otro**: recomienda la instalación nativa (`claude install stable`, canal oficial, unos
   200 MB; pregúntalo una vez). No borres la de npm. Si se prefiere no cambiar, crea en
   `~/.local/bin/claude` un lanzador que busque la versión más reciente instalada (nativa o npm, con o
@@ -67,7 +69,8 @@ skills, statusline, cli-reference, headless).
 
 | Criterio | Orden | Se espera |
 |---|---|---|
-| Skills visibles (Fase 4) | `claude -p "¿Qué skills tienes para la memoria y para actualizar?"` | Las nombra |
+| Skills visibles (Fase 4) | `claude -p "¿Qué skills tienes para la memoria y para actualizar?" < /dev/null` | Las nombra |
+| Skill cargada (Fase 4) | `claude -p "<pregunta cuya respuesta solo esté en el cuerpo de la skill>" --allowedTools Skill --output-format stream-json --verbose < /dev/null` | Evento de herramienta `Skill` y la respuesta del cuerpo |
 | Compactado (Fase 5) | `claude -p /autocompact` | Ventana 150k «from settings» |
 | Modelo (Fase 5) | `claude -p "Responde solo: ok" --max-turns 1 --output-format stream-json --verbose` | `message.model` es Sonnet; con `--permission-mode plan`, Opus |
 | Línea de estado (Fase 5) | Captura real: una `statusLine` provisional que vuelca stdin a un archivo y un mensaje en `claude` interactivo | El script pasa sus pruebas con ese JSON |
@@ -76,8 +79,17 @@ skills, statusline, cli-reference, headless).
 
 Notas de las verificaciones:
 
+- **Windows con la app de escritorio**: la app (MSIX, bajo `C:\Program Files\WindowsApps\Claude_*`) y el
+  CLI (`<usuario>\.local\bin\claude.exe`) se llaman los dos `claude.exe`. Para cerrar o reiniciar uno,
+  filtra por ruta (`Get-CimInstance Win32_Process` y `ExecutablePath`) y para por PID: por nombre
+  puedes matar el CLI que sostiene la sesión actual. (De un retorno, sin reproducir en una máquina
+  propia.)
 - **Windows con Git Bash**: MSYS convierte `/autocompact` en una ruta de archivo. Usa
   `MSYS_NO_PATHCONV=1 claude -p /autocompact` o lánzalo desde PowerShell.
+- **Skills en `claude -p`**: sin la herramienta `Skill` permitida, la sesión solo ve la `description`
+  de cada skill, no su cuerpo, y puede responder que no lo sabe. Por eso la prueba del cuerpo lleva
+  `--allowedTools Skill` (si los permisos del equipo ya la permiten, carga igual). La pregunta no debe
+  tener respuesta en `<INSTRUCCIONES>`, o no prueba nada. `< /dev/null` evita que espere 3 s a stdin.
 - **`claude -p` y `~/.claude`**: en modo no interactivo, los subagentes no pueden escribir en
   `<CONFIG>` (ruta protegida), y una sesión no ve los agentes o skills creados durante ella. Lo que
   crea un subagente se escribe en una carpeta de preparación dentro de la carpeta de proyectos (`{{PROYECTOS}}`), el hilo

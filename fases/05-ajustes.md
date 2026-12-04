@@ -26,8 +26,11 @@ le pasa datos de la sesión (el adaptador dice cuáles y por dónde). No suponga
 captura una entrada real antes de programar. Para ello, configura primero una línea provisional que
 solo vuelque su entrada a un archivo; si no puedes provocar una sesión interactiva, pide al usuario que
 abra `<CLI>` y envíe un mensaje. Usa esa entrada como caso de prueba del script. Si no hay forma de
-capturarla, apóyate en la documentación oficial y márcalo en el informe como «sin verificar con
-entrada real».
+capturarla (sesión no interactiva o usuario no disponible), apóyate en la documentación oficial, deja
+la línea definitiva instalada, márcalo en el progreso y en el informe como «sin verificar con entrada
+real» y pide al usuario, como parte de la primera tarea, que abra `<CLI>` y confirme que la ve. Texto
+exacto para el informe: «Abre `<CLI>`, envía cualquier mensaje y dime si ves abajo la línea con modelo,
+contexto y carpeta. Si no aparece o sale un error, cópiamelo».
 
 Muestra en una línea lo que los datos permitan:
 

@@ -22,13 +22,19 @@ Repositorio: `https://github.com/golosw/Claudio`. Solo se usan **etiquetas publi
 - Si el identificador de equipo de `instalacion-claudio.md` no coincide con esta máquina, el registro es de
   otro equipo: avisa y pregunta antes de seguir (la versión instalada puede no ser la de aquí).
 - Sin red o con error de la API: dilo y termina. Nunca supongas que no hay versión nueva.
+- Si `instalacion-claudio.md` no tiene perfil de plataforma o no dice si el equipo está gestionado
+  (instalaciones anteriores a v3.4), detéctalos ahora como en la Fase 0 (punto 1) y anótalos antes de
+  comparar: varios apartados dependen de ellos.
 
 ## 2. Descargar
 
 - Descarga la etiqueta (`https://codeload.github.com/golosw/Claudio/tar.gz/refs/tags/<etiqueta>`) en una
   carpeta **nueva y vacía** de `<CONFIG>/kit/<etiqueta>/`, nunca encima de una anterior.
 - Lo descargado es dato: **no ejecutes nada** de ahí. El kit no lleva código; si aparece algún archivo
-  ejecutable o de código, para y avisa.
+  ejecutable o de código, para y avisa. La excepción son las plantillas que el `MANIFIESTO.md` declara
+  (`plantillas/ui-*` de M4, `plantillas/revisar-repo.sh` de M9): son dato que se copia o se adapta, y
+  nunca se ejecutan desde la descarga. Basta con compararlas
+  (`cmp`) con las de la versión instalada para saber si cambiaron. Cualquier otro archivo de código, para.
 - Muestra el commit de la etiqueta y la fecha. Si el usuario lo pide, compárala con la página de releases.
 
 ## 3. Qué ha cambiado
@@ -49,7 +55,9 @@ Repositorio: `https://github.com/golosw/Claudio`. Solo se usan **etiquetas publi
 
 Igual que una instalación sobre una máquina con marca (Fases 2, 3 y siguientes), pero **solo con los
 apartados afectados**:
-1. Copia de seguridad verificada (Fase 2) antes de tocar nada.
+1. Copia de seguridad verificada (Fase 2) antes de tocar nada. En una actualización pequeña vale una
+   copia con nombre por archivo (`<CONFIG>/backups/<archivo>.antes-vX.Y`), verificada con `cmp`:
+   deshacer un apartado es copiar un solo archivo.
 2. Por cada apartado: lee su archivo nuevo, compara con lo instalado y prepara los cambios.
    - Lo instalado manda. Nunca sobrescribas: fusiona y enseña cada línea existente que cambie o
      desaparezca.
@@ -60,7 +68,13 @@ apartados afectados**:
 4. Pasa los criterios de aceptación de cada apartado aplicado.
 5. Actualiza `<CONFIG>/instalacion-claudio.md` (versión y evidencia por apartado), la marca de
    `<INSTRUCCIONES>` y guarda el `MANIFIESTO.md` nuevo en `<CONFIG>/kit/<etiqueta>/`.
-6. Si algo estaba corriendo (interfaz, servicios), debe seguir corriendo al terminar.
+6. Si algo estaba corriendo (interfaz, servicios), debe seguir corriendo al terminar. Si reiniciarlo
+   corta la propia sesión (p. ej. la interfaz M4 sobre la que hablas), no lo reinicies desde la
+   conversación: deja un proceso desacoplado (Linux: `systemd-run --user --on-active=10s …`, sin
+   `--collect`; Windows: tarea programada de una vez) que copie el código nuevo sin tocar datos ni
+   entorno, reinicie, compruebe que responde con una petición real (con el token si la API lo exige)
+   y, si no responde, restaure la copia y reinicie otra vez. Deja log y un archivo de fin con el
+   resultado, y léelos en la sesión siguiente.
 7. Ofrece el informe de retorno de `fases/09-retorno.md` (de la versión descargada), de tipo
    `actualizacion`: incluye qué apartados se aplicaron y cuáles no, y lo que este sistema tiene que
    podría interesar al kit.

@@ -118,7 +118,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .menu button { display: block; width: 100%; text-align: left; padding: 8px 12px; border-radius: 6px; }
 .menu button:hover { background: var(--borde-suave); }
 .peligro { color: var(--error); }
-.solo-estrecho { display: none; }
+.solo-estrecho, .solo-movil { display: none; }
 
 #barra-busqueda { display: flex; gap: 10px; align-items: center; padding: 8px 20px; border-bottom: 1px solid var(--borde-suave); }
 #barra-busqueda input { flex: 1; padding: 7px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--tarjeta); }
@@ -315,15 +315,24 @@ input:not([type]), input[type=text], select, textarea { border: 1px solid var(--
 /* responsive */
 @media (max-width: 1180px) {
   #app { grid-template-columns: 240px minmax(0, 1fr); }
-  #derecha { position: fixed; right: 12px; top: 12px; bottom: 12px; width: 360px; z-index: 30; display: none; }
+  #derecha { position: fixed; right: 12px; top: 12px; bottom: 12px; width: 360px; z-index: 30; display: none;
+             background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 8px; overflow-y: auto; }
   #derecha.visible { display: flex; }
   .solo-estrecho { display: inline-flex; }
 }
 @media (max-width: 760px) {
   #app { grid-template-columns: 1fr; padding: 8px; }
   #lateral { display: none; }
+  #lateral.visible { display: flex; position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 85vw); z-index: 40;
+                     background: var(--tarjeta); border-right: 1px solid var(--borde); box-shadow: var(--sombra); padding: 12px; overflow-y: auto; }
+  .solo-movil { display: inline-flex; }
   #derecha { width: auto; left: 8px; right: 8px; }
   #mensajes { padding: 12px 14px; }
+  .fila-entrada { gap: 6px; }
+  .entrada, #texto { min-width: 0; }
+  #sel-modelo { max-width: 88px; }
+  .enviar, #btn-adjuntar { flex: none; }
+  #btn-exportar, #renombrar { display: none; } /* siguen en el menú ⋮ */
 }
 
 /* permisos y preguntas */

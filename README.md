@@ -59,7 +59,8 @@ published manifest with yours and applies only the changed sections, with your c
 ## Status and honesty notes
 
 - **Claude Code** is the reference and the only assistant tested end to end. Adapters exist for
-  Codex CLI, Gemini CLI and opencode (**untested**), plus a generic procedure. Whatever a program can't
+  Codex CLI, Gemini CLI, opencode (tested by contributors on two devices) and Kilo CLI (tested once), plus a generic procedure.
+  Where each one has been tested: [`PROBADO.md`](PROBADO.md). Whatever a program can't
   do degrades visibly and the final report says so.
 - Designed for Linux with a desktop. On macOS or Windows the base phases work; some modules adapt or
   don't apply.
@@ -74,7 +75,7 @@ published manifest with yours and applies only the changed sections, with your c
 | `MANIFIESTO.md` | Sections, per-section version, mandatory or optional |
 | `fases/` | Install phases 0-9 |
 | `adaptadores/` | Per-assistant translation (paths, formats, capabilities) |
-| `modulos/` | Optional modules M1-M8 |
+| `modulos/` | Optional modules M1-M9 |
 | `plantillas/` | Templates: permanent instructions, feedback report |
 | `aportaciones/` | Feedback reports sent by users |
 | `actualizar.md` | Update flow from this repository |

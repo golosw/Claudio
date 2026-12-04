@@ -1,5 +1,8 @@
 # Fase 0 — Detectar (solo lectura, no crees ni cambies nada todavía)
 
+Única excepción: el archivo de progreso `<CONFIG>/instalacion-claudio.md` (ver «Progreso persistente» en
+`promptinicial.md`), que se crea en cuanto sepas `<CONFIG>` (paso 0) para que lo detectado no se pierda si la sesión se corta.
+
 0. **Asistente**: identifica qué programa te está ejecutando y carga su adaptador, según
    `adaptadores/README.md`. A partir de aquí, los términos entre ángulos (`<CONFIG>`,
    `<INSTRUCCIONES>`, `<CLI>`…) tienen el valor de ese adaptador. Anota el programa, su versión
@@ -10,7 +13,15 @@
    Añade una salud básica que sirve para recomendar módulos: si el SO sigue con soporte y
    si hay actualizaciones o un reinicio pendientes. Las carpetas de usuario (escritorio,
    documentos) se resuelven con el mecanismo del sistema (`xdg-user-dir` en Linux, rutas
-   estándar en macOS/Windows), nunca asumiendo un nombre como `~/Desktop`.
+   estándar en macOS/Windows), nunca asumiendo un nombre como `~/Desktop`. Comprueba además que la
+   carpeta devuelta **existe**: en sistemas instalados en un idioma y usados en otro (p. ej. una live
+   en inglés con `es_ES`), `xdg-user-dir DESKTOP` puede dar `~/Escritorio` mientras el escritorio
+   muestra `~/Desktop`. Si no coinciden, anota las dos y usa la que exista y muestre el escritorio.
+   Con Python, comprueba también `python3 -m pip --version` y `python3 -m venv --help`: en Debian/Ubuntu
+   (y en las live) suelen faltar `python3-pip`/`python3-venv` (y `python3-distutils` en versiones
+   antiguas). Anótalo: se instalan en la misma elevación que el primer módulo que los necesite (M2).
+   Anota el disco libre de la carpeta personal y de la de proyectos: por debajo de 2 GB es un aviso en
+   el resumen (en una USB persistente el límite es la partición de persistencia, no el disco).
    **Perfil de plataforma**: con lo anterior, clasifica el equipo en uno de estos perfiles; las fases,
    los módulos y la plantilla de instrucciones dicen qué aplica en cada uno:
    - `linux`: Linux con sesión gráfica;

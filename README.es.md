@@ -10,8 +10,9 @@ propias herramientas.
 Tu asistente escribe la implementación adaptada a tu máquina.
 
 **Recomendado: Claude Code**, el de referencia y el único probado de principio a fin. También hay
-adaptadores para Codex CLI, Gemini CLI y opencode (sin probar), y un procedimiento genérico para
-cualquier otro: lo que el programa no permita se degrada de forma visible.
+adaptadores para Codex CLI, Gemini CLI, opencode (probado por colaboradores en dos equipos) y Kilo CLI (probado una vez), y un procedimiento genérico para
+cualquier otro: lo que el programa no permita se degrada de forma visible. Dónde se ha probado cada uno:
+[`PROBADO.md`](PROBADO.md).
 
 ## Instalar
 
@@ -44,7 +45,7 @@ las actualizaciones llegan de aquí.
 | `adaptadores/` | Traducción de cada asistente de terminal (rutas, formatos, capacidades) |
 | `plantillas/` | Plantillas: instrucciones permanentes, informe de retorno |
 | `aportaciones/` | Informes de retorno enviados por los usuarios |
-| `modulos/` | Módulos opcionales (M1-M8) |
+| `modulos/` | Módulos opcionales (M1-M9) |
 | `actualizar.md` | Flujo de actualización desde este repositorio |
 | `CAMBIOS.md` | Cambios por versión |
 

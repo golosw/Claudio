@@ -37,6 +37,9 @@ las de Claude Code como ejemplo.
   esto, lo que requiere confirmación se deniega en silencio.
 - **Conversaciones**: cada una se guarda como JSON en la carpeta de datos de la interfaz y se reanuda con
   la opción de reanudar sesión del CLI (en Claude Code, `--resume <id de sesión>`).
+- **Escritura de los JSON** (conversaciones, ajustes): atómica, con un temporal de nombre **único** en la
+  misma carpeta (`mkstemp`), `fsync` y `os.replace` (o su equivalente). Un temporal de nombre fijo falla
+  con varios escritores: otro hilo llega a leer el archivo vacío.
 - **Conversaciones en paralelo**: cambiar de conversación o abrir una nueva **no para** el trabajo de
   la anterior. Por eso el proceso del CLI no pertenece a la conexión WebSocket, sino a la conversación:
   - el backend lleva un registro de turnos en curso por conversación (proceso, estado y búfer de
@@ -67,7 +70,9 @@ las de Claude Code como ejemplo.
 - Escucha solo en `127.0.0.1`. Comprueba antes que el puerto esté libre (skill `puertos`).
 - Valida `Host` y `Origin` en HTTP **y** en WebSocket.
 - Token aleatorio por arranque, exigido en cada petición (cabecera, p. ej. `X-Token`). La página lo
-  recibe al cargarse.
+  recibe al cargarse. Si se guarda en la carpeta de datos (p. ej. `datos/.token`) para los scripts
+  locales, toda comprobación de salud o de despliegue lo envía (sin él recibe 403 y parece una caída), y
+  nunca se copia de una instancia a otra.
 - Cabecera CSP restrictiva.
 - Las rutas que puede leer o servir (árbol de archivos, adjuntos) están acotadas a la carpeta de
   proyectos. Los archivos de credenciales (`.env*`, claves, `~/.ssh`, `~/.aws`…) quedan vetados aunque
@@ -122,7 +127,9 @@ líneas) y escribirla al final de una sesión larga de instalación sale peor qu
 instalación**, es obligatorio delegarla:
 - lanza un subagente o una sesión nueva que reciba solo esta especificación, las dos plantillas y los datos
   de la máquina (SO, puertos, rutas del archivo de entorno), no el historial de la instalación. Si el CLI
-  no permite subagentes, una sesión nueva del propio CLI en modo no interactivo con ese encargo;
+  no permite subagentes, una sesión nueva del propio CLI en modo no interactivo con ese encargo. Si
+  la instalación corre dentro de una interfaz que lanza un proceso del CLI por mensaje, el subagente
+  va en **primer plano**: uno en segundo plano muere al cerrarse el turno;
 - por etapas, cada una probada antes de pasar a la siguiente:
   1. backend, seguridad, chat en streaming y permisos;
   2. conversaciones en paralelo y reanudación;
@@ -179,7 +186,8 @@ Pruébala con un **navegador automatizado** recorriendo el flujo real (M2 si est
 - Superar el tope de conversaciones activas deja el turno en cola visible, sin error.
 - **Aspecto** (con el navegador automatizado que haya en el equipo, p. ej. el de M2; si no hay ninguno, el
   usuario mira las capturas y se anota «sin verificar» en el `ESTADO.md` de la interfaz): a 1300 px y a 360 px la página tiene
-  barra lateral, zona de chat y cuadro de entrada visibles, con el esquema oscuro del sistema el fondo cambia, no hay
+  barra lateral (a 360 px, como cajón que se abre con `#btn-lateral`, con fondo opaco), zona de chat y
+  cuadro de entrada visibles con el botón de enviar entero, con el esquema oscuro del sistema el fondo cambia, no hay
   desbordamiento horizontal y `estilo.css` conserva las variables de tema de la plantilla. Se guardan las
   dos capturas para que el usuario las vea. Queda sin comprobar lo que solo se ve a ojo (que guste).
 - **Modelo**: elegir otro modelo en `#sel-modelo` y enviar un mensaje lanza el turno con ese modelo
@@ -188,9 +196,14 @@ Pruébala con un **navegador automatizado** recorriendo el flujo real (M2 si est
   encargo en el cuadro de entrada.
 - **Ajustes**: cambiar un valor en `#vista-ajustes`, guardar, reiniciar el servicio y comprobar que se
   conserva (incluido el tope de conversaciones en paralelo).
+- **Escritura concurrente**: varios hilos escribiendo y leyendo a la vez el archivo de ajustes durante
+  unos segundos; ningún lector obtiene un archivo vacío ni un JSON roto.
 - Cada función de la tabla tiene su comprobación en el informe final (hecha / parcial / no hecha).
 - El servicio sobrevive a cerrar la ventana y tiene techo de memoria (`systemctl --user show -p MemoryMax`).
 
-Las pruebas que crean artefactos (conversaciones, skills) llevan copia previa y limpieza. El
+Las pruebas que crean artefactos (conversaciones, skills) llevan copia previa y limpieza. Si hay una
+instancia en uso, las pruebas van en otra con **puerto y carpeta de datos fijados en cada orden** (no
+heredados del shell: una variable de puerto exportada puede apuntar al servicio real), y nada de la
+prueba (importar el backend, arrancarlo) puede reescribir el token ni los datos de la instancia en uso. El
 autoarranque solo se confirma reiniciando la sesión: dilo en vez de darlo por probado. Que la ventana se
 ve bien lo confirma el usuario.

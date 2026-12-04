@@ -1,6 +1,7 @@
 # Adaptador — opencode
 
-Estado: **sin probar** con el kit. Tabla rellenada desde la documentación oficial
+Estado: **probado por colaboradores** en dos equipos aarch64 sin escritorio (v2.0.31 en Termux y v2.3.2 en
+Armbian; ver `PROBADO.md`), no por el mantenedor. Tabla rellenada desde la documentación oficial
 (`https://opencode.ai/docs/`: rules, config, agents, skills, permissions, plugins, commands). Lo marcado
 «sin confirmar» no está en la documentación: compruébalo en la máquina (`opencode --help`, su carpeta)
 antes de usarlo, y anota el resultado en el progreso.

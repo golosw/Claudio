@@ -12,8 +12,8 @@ Pregunta con tres opciones:
 - **Solo crearlo**: queda en local; puede enviarlo más tarde o por otra vía.
 - **No**.
 
-Explica en una línea qué incluye y que **nada sale de la máquina sin que vea el texto final y lo
-confirme**.
+Explica en una línea qué incluye (también una comprobación de capacidades del programa de unos
+minutos, punto 2b) y que **nada sale de la máquina sin que vea el texto final y lo confirme**.
 
 ## 2. Reunir los datos
 
@@ -36,6 +36,16 @@ que no puedas comprobar va como «no consta»: no lo reconstruyas de memoria. Re
   propios): qué hace, por qué es útil y cómo se generalizaría. Describe, no pegues contenido privado.
   Si alguno merece compartirse entero, va como receta (punto 3).
 
+## 2b. Capacidades comprobadas
+
+Recorre `plantillas/cuestionario-capacidades.md` (C1–C14) en la máquina: es lo que permite comparar
+cómo responde cada programa y corregir su adaptador con datos reales. Sus reglas mandan: sesiones
+nuevas para lo que depende del arranque, preguntas sin pistas, copia antes y `diff` al final.
+- Copia su tabla resumen en la sección «Capacidades comprobadas» del retorno. Cada discrepancia con
+  el adaptador va además a «Problemas», con el cambio propuesto.
+- Si el usuario no quiere gastar el tiempo o el coste, se omite y la sección dice «omitido por el
+  usuario». No se rellena desde el adaptador.
+
 ## 3. Recetas para compartir (opcional, al instalar o al actualizar)
 
 Algunas recetas o diagnósticos de errores que el usuario ha ido guardando (`memoria/recetas/`,
@@ -55,10 +65,13 @@ informe:
 
 El repositorio es público. Busca en el texto y sustituye por un genérico (`<usuario>`, `<equipo>`,
 `<ruta>`, `<red>`):
-- nombres de personas, también el del asistente si es propio; nombre de usuario y del equipo;
+- nombres de personas, también el del asistente si es propio; nombre de usuario y del equipo (el
+  nombre de host suele llevar el del usuario: el identificador de `instalacion-claudio.md` también
+  pasa a `<equipo>`);
 - rutas personales (`/home/…`, `C:\Users\…`, unidades montadas con nombre propio);
 - correos, IPs, nombres de red o de servidores propios, MAC, números de serie;
-- tokens, claves, contraseñas o cualquier cosa con forma de secreto: si aparece uno, **para**, no lo
+- tokens, claves, contraseñas o cualquier cosa con forma de secreto (también en el archivo de parciales
+  del cuestionario, p. ej. variables `*_TOKEN=` volcadas por `env`): si aparece uno, **para**, no lo
   sustituyas sin más: avisa al usuario de que lo rote y quítalo con su contexto;
 - nombres de proyectos, clientes o empresas.
 
@@ -105,6 +118,8 @@ archivo local se conserva.
 - El archivo existe en `<CONFIG>/kit/retornos/` y no contiene el usuario, el equipo, la ruta de `HOME`,
   IPs locales ni correos (búsqueda de texto con esos valores: sin coincidencias).
 - Nada se ha enviado sin que el usuario haya visto el texto final y confirmado.
+- La sección «Capacidades comprobadas» tiene las 14 filas con estado, o dice «omitido por el usuario»;
+  ninguna fila `VERIFICADO` sin orden y salida en `capacidades-AAAA-MM-DD.md`, y C14 con `diff` vacío.
 - Las recetas adjuntas (si las hay) las eligió el usuario una a una, siguen la plantilla y pasan la
   misma búsqueda de datos personales.
 - Si se envió, el enlace abre una propuesta en `golosw/Claudio` que solo añade el informe y las

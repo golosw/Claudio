@@ -2,7 +2,7 @@
 
 Las fases y los módulos están escritos en términos de **capacidades**, no de un programa concreto.
 Cada adaptador traduce esas capacidades a las rutas, formatos y órdenes de un asistente de terminal
-(Claude Code, Codex CLI, Gemini CLI, opencode…). El kit recomienda **Claude Code**: es el adaptador de
+(Claude Code, Codex CLI, Gemini CLI, opencode, Kilo CLI…). El kit recomienda **Claude Code**: es el adaptador de
 referencia y el único con la instalación probada de principio a fin. Los demás funcionan con lo que su
 programa permita, y lo que no, se degrada de forma visible.
 
@@ -65,3 +65,7 @@ Cada adaptador da el valor de cada término. En el texto de las fases aparecen e
 cómo detectarlo, la tabla de términos con valores, la tabla de capacidades (disponible / no disponible
 / parcial, con cómo se hace), los formatos concretos (frontmatter de agentes y skills, claves de
 ajustes) y las órdenes de verificación de cada criterio de aceptación que dependa del programa.
+
+Para pasar un adaptador de «sin probar» a «probado», o para revisarlo tras una versión nueva del
+programa, recorre `plantillas/cuestionario-capacidades.md` en una máquina con ese programa (no hace
+falta instalar el kit) y corrige el adaptador con su tabla resumen.
