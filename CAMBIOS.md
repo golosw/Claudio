@@ -1,5 +1,36 @@
 # CAMBIOS
 
+## v3.7
+
+- **Retornos #9 y #10** (actualizaciones v3.4→v3.6 en Windows 11 gestionado y v3.5→v3.6 en Ubuntu
+  26.04, los mismos equipos de retornos anteriores, con Claude Code 2.1.328 y 2.1.332; los dos con el
+  cuestionario de capacidades completo):
+  - Cuestionario (`plantillas/cuestionario-capacidades.md`):
+    - C10: si el programa no tiene orden que liste definiciones de agentes, esa parte es `NO APLICA`;
+      el estado lo decide la invocación.
+    - C12: el matcher cubre todas las herramientas de shell (en Windows, Claude Code puede usar
+      `PowerShell` en vez de `Bash` y el hook solo con `Bash` no saltó); el hook va en un archivo de
+      ajustes de la carpeta de pruebas si el programa lo admite por opción, no en `<AJUSTES>`.
+    - Copia previa con lo oculto (`cp -a <carpeta>/. …`): con `skills/*` no se copiaba
+      `skills/.trash` y C14 daba una diferencia falsa. C14 puede excluir lo que el programa sincroniza
+      por su cuenta si el adaptador lo nombra.
+    - Solo se copia la salida estándar; los avisos del programa por stderr (caducidad de la sesión)
+      van aparte.
+  - Adaptador Claude Code: `claude agents` gestiona sesiones y `--json` lista las activas, no las
+    definiciones; herramienta `PowerShell` en Windows (matcher `Bash|PowerShell` y reglas `deny` para
+    las dos); `--settings` para ajustes de una sola prueba; stderr aparte; `skills/.trash`. Estado:
+    cuestionario en dos equipos.
+  - M1: hook y reglas `deny` para cada herramienta de shell, rutas de credenciales también como
+    `deny` de la herramienta de lectura, y prueba de bloqueo por cada herramienta de shell.
+  - Plantilla de instrucciones: parar o reiniciar procesos por PID o ruta, nunca solo por nombre
+    (en Windows la app de escritorio y el CLI se llaman los dos `claude.exe`; el retorno #9 pedía
+    convertir la nota del adaptador en regla).
+  - Reproducido aquí (Ubuntu 24.04, Claude Code 2.1.337): la ayuda de `claude agents` (`--json`
+    imprime sesiones activas) y C12 con un hook `PreToolUse` pasado por `--settings`, que bloqueó
+    `echo PRUEBA-HOOK` con código 2 sin crear `~/.claude/settings.json`; el nombre de la herramienta
+    `PowerShell` y `CLAUDE_CODE_USE_POWERSHELL_TOOL` constan en el binario. Sin reproducir: el hook
+    en Windows con y sin `PowerShell`, `skills/.trash` y el aviso de caducidad por stderr.
+
 ## v3.6
 
 - **Hallazgos de la segunda prueba con retorno** (mismo entorno):

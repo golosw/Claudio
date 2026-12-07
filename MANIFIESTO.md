@@ -1,4 +1,4 @@
-# MANIFIESTO — Claudio v3.6
+# MANIFIESTO — Claudio v3.7
 
 Una fila por apartado. La columna **versión** sube cuando cambia el contenido de ese archivo: una
 actualización (`actualizar.md`) compara esta tabla con la de la versión instalada y aplica solo
@@ -7,9 +7,9 @@ del asistente instalado.
 
 | Apartado | Archivo | Versión | Tipo |
 |---|---|---|---|
-| Entrada | `promptinicial.md` | 3.6 | obligatorio |
+| Entrada | `promptinicial.md` | 3.7 | obligatorio |
 | Adaptadores: términos y capacidades | `adaptadores/README.md` | 3.6 | obligatorio |
-| Adaptador Claude Code (recomendado, probado) | `adaptadores/claude-code.md` | 3.6 | adaptador |
+| Adaptador Claude Code (recomendado, probado; cuestionario en dos equipos) | `adaptadores/claude-code.md` | 3.7 | adaptador |
 | Adaptador Codex CLI (sin probar) | `adaptadores/codex.md` | 3.0 | adaptador |
 | Adaptador Gemini CLI (sin probar) | `adaptadores/gemini-cli.md` | 3.0 | adaptador |
 | Adaptador opencode (probado por colaboradores: v2.0.31 y v2.3.2, dos equipos) | `adaptadores/opencode.md` | 3.5 | adaptador |
@@ -18,7 +18,7 @@ del asistente instalado.
 | Entrevista | `fases/01-entrevista.md` | 3.6 | obligatorio |
 | Copia de seguridad | `fases/02-copia-seguridad.md` | 3.0 | obligatorio |
 | Instrucciones globales | `fases/03-instrucciones.md` | 3.3 | obligatorio |
-| Plantilla de instrucciones | `plantillas/instrucciones.md` | 3.6 | obligatorio |
+| Plantilla de instrucciones | `plantillas/instrucciones.md` | 3.7 | obligatorio |
 | Memoria, agentes y skills | `fases/04-memoria-agentes-skills.md` | 3.0 | obligatorio |
 | Ajustes, línea de estado y modelo | `fases/05-ajustes.md` | 3.6 | obligatorio |
 | Módulos, ejecutable estable, accesos | `fases/06-modulos.md` | 3.6 | obligatorio |
@@ -26,10 +26,10 @@ del asistente instalado.
 | Informe | `fases/08-informe.md` | 3.2 | obligatorio |
 | Informe de retorno (se ofrece, opcional para el usuario) | `fases/09-retorno.md` | 3.6 | obligatorio |
 | Plantilla del informe de retorno | `plantillas/retorno.md` | 3.6 | obligatorio |
-| Cuestionario de capacidades del programa | `plantillas/cuestionario-capacidades.md` | 3.6 | obligatorio |
+| Cuestionario de capacidades del programa | `plantillas/cuestionario-capacidades.md` | 3.7 | obligatorio |
 | Plantilla de receta aportada | `plantillas/receta-aportada.md` | 3.3 | obligatorio |
 | Actualizar desde el repositorio | `actualizar.md` | 3.6 | obligatorio |
-| M1 Elevación gráfica y red de seguridad | `modulos/01-elevacion-seguridad.md` | 3.3 | opcional |
+| M1 Elevación gráfica y red de seguridad | `modulos/01-elevacion-seguridad.md` | 3.7 | opcional |
 | M2 Navegador automatizable | `modulos/02-navegador.md` | 3.6 | opcional |
 | M3 Personalidades auxiliares | `modulos/03-personalidades.md` | 3.3 | opcional |
 | M4 Interfaz gráfica | `modulos/04-interfaz.md` | 3.6 | opcional |

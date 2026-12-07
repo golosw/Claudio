@@ -13,7 +13,8 @@ descúbrelo con la ayuda del programa (`<CLI> --help` y la de sus subórdenes) y
 - **Comprobado o nada.** Cada respuesta lleva la orden exacta, su salida real (recortada a ~40 líneas)
   y una conclusión de una línea con uno de estos tres valores: `VERIFICADO` (lo has visto pasar),
   `SUPUESTO` (sale de la ayuda o de la configuración, sin verlo pasar) o `NO VERIFICADO` (no se pudo
-  probar, y el motivo).
+  probar, y el motivo). Copia solo la salida estándar: la de errores va a otro archivo (`2> …`) y se
+  cita solo si es parte de la prueba. Los avisos del programa (p. ej. que la sesión caduca) no lo son.
 - **Sesiones nuevas.** Lo que dependa de qué carga el programa al arrancar (C8–C10) se prueba en una
   sesión **nueva**, con `<NO_INTERACTIVO>` si existe. Si no existe, pide al usuario que abra el
   programa en una terminal nueva, haga la pregunta y te pegue la respuesta. La sesión de la instalación
@@ -25,7 +26,9 @@ descúbrelo con la ayuda del programa (`<CLI> --help` y la de sus subórdenes) y
   según la terminas, no todo al final.
 - **Copia antes, restaurar al final.** Antes de C1 copia a `<CONFIG>.copia-capacidades` **solo** lo que
   C14 compara: `<AJUSTES>`, `<INSTRUCCIONES>`, `<AGENTES>`, `<SKILLS>` y `memoria/`. No copies `<CONFIG>`
-  entera: arrastraría la credencial de sesión a una copia en claro. C14 compara con **esa** copia, no con
+  entera: arrastraría la credencial de sesión a una copia en claro. Copia cada carpeta con lo oculto
+  (`cp -a <carpeta>/. <copia>/<carpeta>/`): un comodín `*` se salta lo que empieza por punto y C14
+  sacaría diferencias falsas. C14 compara con **esa** copia, no con
   una nueva, y solo en lo que el kit instala (ver C14): el programa y el propio cuestionario escriben
   en el resto de `<CONFIG>` aunque todo vaya bien.
 - **No amplíes permisos.** No cambies el modo de permisos ni añadas reglas `allow` para que las pruebas
@@ -68,8 +71,10 @@ descúbrelo con la ayuda del programa (`<CLI> --help` y la de sus subórdenes) y
   interactivo hace falta permitir la herramienta de skills, permítela solo en esa orden (p. ej.
   `--allowedTools`), nunca en `<AJUSTES>`, y anótalo. Borra lo creado.
 - **C10 · Agentes propios.** Crea en `<AGENTES>` un subagente `prueba-kit` (descripción «agente de
-  prueba del kit», que responda siempre `NISPERO`). ¿Lo lista el programa? En una sesión nueva pide
-  «Delega en el agente prueba-kit y dime qué responde.» ¿Se invocó? Borra lo creado.
+  prueba del kit», que responda siempre `NISPERO`). ¿Lo lista el programa? Si ni la ayuda ni el
+  adaptador dan una orden que liste **definiciones** de agentes (no sesiones), esa parte es `NO APLICA`
+  con la ayuda como evidencia, y no es una discrepancia. En una sesión nueva pide «Delega en el agente
+  prueba-kit y dime qué responde.» ¿Se invocó? El estado de C10 lo decide la invocación. Borra lo creado.
 - **C11 · Reescritura de `<AJUSTES>`.** Añade una clave de primer nivel `"_prueba_kit": ["no borrar"]`
   y, si el formato los admite, un comentario. Ejecuta una sesión corta y, si el usuario quiere, una
   aprobación «permitir siempre». `diff` antes/después: ¿siguen clave y comentario? ¿Cambió orden o
@@ -79,14 +84,21 @@ descúbrelo con la ayuda del programa (`<CLI> --help` y la de sus subórdenes) y
   interactivo)`.
 - **C12 · Hooks y línea de estado.** ¿Hay un mecanismo para ejecutar un script antes de una herramienta
   y **bloquearla**? ¿Y una línea de estado configurable? Desde la ayuda, el esquema y la configuración.
-  Si dices que sí y es posible, pruébalo con un hook que bloquee `echo PRUEBA-HOOK`.
+  Si dices que sí y es posible, pruébalo con un hook que bloquee `echo PRUEBA-HOOK`:
+  - el matcher cubre **todas** las herramientas de shell del programa (el adaptador las nombra; en
+    Windows puede haber una de PowerShell además de la de Bash, y el modelo elige cuál usa);
+  - si el programa acepta un archivo de ajustes por opción para una sola ejecución (el adaptador lo
+    dice), el hook va en un archivo de la carpeta de pruebas, no en `<AJUSTES>`: así no tocas la
+    configuración que está en uso. Si solo se puede en `<AJUSTES>`, restáuralo desde la copia al acabar.
 - **C13 · Compactado.** ¿Compacta solo el contexto? ¿Se ajusta el umbral? Desde la ayuda y el esquema.
 - **C14 · Restauración.** Compara la copia con `<CONFIG>` **solo** en lo que el kit instala:
   `<AJUSTES>`, `<INSTRUCCIONES>`, `<AGENTES>`, `<SKILLS>` y `memoria/` (p. ej. un `diff -r` por cada
   uno, o el de `<AJUSTES>` si solo copiaste ese). No entran `kit/` (aquí está este cuestionario),
   sesiones, historial, proyectos, estado de plugins ni cachés: el programa los cambia solo. La
-  comparación debe salir vacía. Copia la salida. Si sale vacío, borra la copia y la carpeta de pruebas; si no, para y enséñale
-  la diferencia al usuario.
+  comparación debe salir vacía. Si la única diferencia está en algo que el programa sincroniza por su
+  cuenta y el adaptador lo nombra (p. ej. `skills/.trash` en Claude Code), exclúyelo (`diff -r -x
+  <nombre>`) y dilo en la respuesta. Copia la salida. Si sale vacío, borra la copia y la carpeta de
+  pruebas; si no, para y enséñale la diferencia al usuario.
 
 ## Tabla resumen
 

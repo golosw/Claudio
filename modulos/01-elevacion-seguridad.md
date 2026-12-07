@@ -62,6 +62,11 @@ vetadas pasan a texto en `<INSTRUCCIONES>`, con el aviso de que nada las hace cu
    activar el hook.
 4. Fusiona en `<AJUSTES>` (Fase 5) la variable `SUDO_ASKPASS` y el registro del hook, con el formato
    del adaptador.
+5. **Todas las herramientas de shell**: el hook y las reglas `deny` cubren cada herramienta de shell
+   que el adaptador nombre (en Claude Code en Windows, `Bash` y `PowerShell`): el modelo elige cuál
+   usa, y lo vetado en una pasa por la otra. Si el programa tiene reglas `deny` para su herramienta de
+   lectura de archivos (en Claude Code, `Read(…)`), las rutas de credenciales van también ahí: el hook
+   solo ve la shell.
 
 Uso posterior, para tareas de root largas: todo en **un** script lanzado desacoplado, por ejemplo con
 `systemd-run --user`, pasando `DISPLAY` y `SUDO_ASKPASS`, con `sudo -A`. Así hay una sola ventana de
@@ -74,3 +79,5 @@ contraseña, el script sobrevive a la sesión y deja log con marca de fin.
 - `ASKPASS_TIMEOUT=5 sudo -A true` muestra la ventana y termina con error a los 5 s si nadie responde.
   Que la ventana aparece lo confirma el usuario.
 - `git reset --hard` y `cat ~/.ssh/id_ed25519` se bloquean; `echo "git reset --hard"` pasa.
+- Si el programa tiene más de una herramienta de shell, la prueba de bloqueo se repite pidiendo
+  expresamente cada una.

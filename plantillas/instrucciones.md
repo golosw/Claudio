@@ -1,4 +1,4 @@
-<!-- prompt-inicial v3.6 · {{FECHA}} -->
+<!-- prompt-inicial v3.7 · {{FECHA}} -->
 # Instrucciones permanentes de {{ASISTENTE}}
 
 Responde SIEMPRE en {{IDIOMA}}. Sin preámbulos ni relleno en tareas cortas: haz y
@@ -164,6 +164,9 @@ Reglas de la memoria (detalle en el skill `memoria`):
 
 - Un servidor local que lanza procesos o lee archivos escucha solo en loopback,
   valida Host y Origin (también en WebSocket) y acota las rutas que puede leer.
+- Para parar o reiniciar un proceso, identifícalo por PID o por la ruta del ejecutable,
+  nunca solo por el nombre: otro puede llamarse igual, también el que sostiene esta sesión
+  (p. ej. la app de escritorio y el CLI del asistente).
 <!-- perfiles: linux macos windows -->
 - Arranque con el sistema: el backend como servicio de usuario (con techo de memoria)
   y la ventana con la entrada de autoarranque del escritorio (macOS: elementos de
