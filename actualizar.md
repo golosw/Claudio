@@ -46,6 +46,12 @@ Repositorio: `https://github.com/golosw/Claudio`. Solo se usan **etiquetas publi
   De los adaptadores, solo cuenta el del asistente instalado. Si se usaba el adaptador genérico
   (`<CONFIG>/kit/adaptador-local.md`) y la versión nueva trae uno para ese programa, ofrece cambiar
   al del kit enseñando las diferencias.
+- **La skill `actualizar` sale de este archivo** y lleva anotada la versión de la que se generó (ver
+  Fase 4). Si la fila «Actualizar desde el repositorio» sube, o la versión anotada en la skill instalada
+  es menor que la de este archivo, o no lleva ninguna (skills generadas antes de la v3.7), la skill
+  entra en la lista de afectados aunque nadie la haya tocado: se **regenera desde este `actualizar.md`**,
+  conservando lo propio de la instalación (repositorio, adaptador, carpeta de descarga). Una skill que
+  se quedó en un flujo antiguo no lo detecta la comparación de manifiestos por sí sola.
 - Lee `CAMBIOS.md` de la versión nueva: dice qué cambió en cada apartado y si algo se renombra o se
   sustituye.
 - Enseña un resumen: versión instalada → nueva, la lista de apartados afectados con una línea cada uno,

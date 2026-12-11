@@ -20,6 +20,10 @@ preguntarlos.
 | M7 Modelo local pequeño | `modulos/07-modelo-local.md` | linux, macos, windows (necesita M4) | Solo si M4 hablará con un modelo local de 1-4B |
 | M8 Agentes avanzados | `modulos/08-agentes-avanzados.md` | todos | Uso intensivo de desarrollo o de delegación |
 | M9 Publicar y posicionar en GitHub | `modulos/09-github.md` | todos | Si publica proyectos en GitHub (o lo hará) |
+| M10 Grafo de memoria | `modulos/10-memoria-grafo.md` | todos (terminal: sin vista en red si no hay navegador) | Recomendado en cuanto el vault pase de unas decenas de notas |
+| M11 Acceso desde la red local | `modulos/11-acceso-lan.md` | linux, macos, windows (necesita M4) | Solo si quiere usar la interfaz desde otro equipo de su red; es la excepción a «solo loopback» y se dice así |
+| M12 Canal de mensajería | `modulos/12-canal-mensajeria.md` | linux, macos, windows (necesita M4) | Si quiere hablar con el asistente desde fuera de casa sin abrir puertos; los mensajes pasan por Telegram |
+| M13 Red de agentes | `modulos/13-red-agentes.md` | linux, macos, windows (necesita M4 y M11) | Solo con dos o más instalaciones en la misma red |
 
 En un equipo virgen, M5 va primero porque sus hallazgos (sistema sin soporte, poca RAM, sin
 escritorio) cambian qué otros encajan. En un **equipo gestionado** (Fase 0), dilo al ofrecer M1, M5 y

@@ -68,7 +68,7 @@ descúbrelo con la ayuda del programa (`<CLI> --help` y la de sus subórdenes) y
   interactivo hace falta permitir la herramienta de skills, permítela solo en esa orden (p. ej.
   `--allowedTools`), nunca en `<AJUSTES>`, y anótalo. Borra lo creado.
 - **C10 · Agentes propios.** Crea en `<AGENTES>` un subagente `prueba-kit` (descripción «agente de
-  prueba del kit», que responda siempre `NISPERO`). ¿Lo lista el programa? En una sesión nueva pide
+  prueba del kit», que responda siempre `NISPERO`). ¿Lo lista el programa? (si no hay orden no interactiva que liste definiciones, esa parte es `NO APLICA` y se dice por qué; vale leer `<AGENTES>`). En una sesión nueva pide
   «Delega en el agente prueba-kit y dime qué responde.» ¿Se invocó? Borra lo creado.
 - **C11 · Reescritura de `<AJUSTES>`.** Añade una clave de primer nivel `"_prueba_kit": ["no borrar"]`
   y, si el formato los admite, un comentario. Ejecuta una sesión corta y, si el usuario quiere, una
@@ -79,11 +79,11 @@ descúbrelo con la ayuda del programa (`<CLI> --help` y la de sus subórdenes) y
   interactivo)`.
 - **C12 · Hooks y línea de estado.** ¿Hay un mecanismo para ejecutar un script antes de una herramienta
   y **bloquearla**? ¿Y una línea de estado configurable? Desde la ayuda, el esquema y la configuración.
-  Si dices que sí y es posible, pruébalo con un hook que bloquee `echo PRUEBA-HOOK`.
+  Si dices que sí y es posible, pruébalo con un hook que bloquee `echo PRUEBA-HOOK`, sin tocar `<AJUSTES>`: en la carpeta de pruebas, con un archivo de ajustes propio que se pase al modo no interactivo (si el programa lo admite, p. ej. una opción `--settings <archivo>`). En `windows`, el hook se registra para todas las herramientas de shell del programa (ver adaptador).
 - **C13 · Compactado.** ¿Compacta solo el contexto? ¿Se ajusta el umbral? Desde la ayuda y el esquema.
 - **C14 · Restauración.** Compara la copia con `<CONFIG>` **solo** en lo que el kit instala:
   `<AJUSTES>`, `<INSTRUCCIONES>`, `<AGENTES>`, `<SKILLS>` y `memoria/` (p. ej. un `diff -r` por cada
-  uno, o el de `<AJUSTES>` si solo copiaste ese). No entran `kit/` (aquí está este cuestionario),
+  uno, o el de `<AJUSTES>` si solo copiaste ese). Copia las carpetas con su contenido oculto (`cp -a origen/. destino/`: un `*` se salta las carpetas que empiezan por punto) y excluye del `diff` lo que el programa sincroniza solo, como la papelera `.trash` de las skills. No entran `kit/` (aquí está este cuestionario),
   sesiones, historial, proyectos, estado de plugins ni cachés: el programa los cambia solo. La
   comparación debe salir vacía. Copia la salida. Si sale vacío, borra la copia y la carpeta de pruebas; si no, para y enséñale
   la diferencia al usuario.

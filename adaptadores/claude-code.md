@@ -17,7 +17,7 @@ skills, statusline, cli-reference, headless).
 | `<INSTRUCCIONES>` | `~/.claude/CLAUDE.md` |
 | `<INSTR_LOCAL>` | `CLAUDE.md` |
 | `<AJUSTES>` | `~/.claude/settings.json` (JSON; `settings.local.json` para lo local). Esquema: `https://json.schemastore.org/claude-code-settings.json` (lo cita la documentación de ajustes; redirige a `www.schemastore.org`, usa `curl -L`). Puede ir por detrás del programa: en diciembre de 2026 no incluía `autoCompactWindow`, que sí funciona |
-| `<AGENTES>` | `~/.claude/agents/<nombre>.md` |
+| `<AGENTES>` | `~/.claude/agents/<nombre>.md`. No hay orden no interactiva que liste las definiciones (`claude agents` pide terminal; `claude agents --json` lista sesiones en marcha, no definiciones): se comprueba invocando el agente o leyendo la carpeta |
 | `<SKILLS>` | `~/.claude/skills/<nombre>/SKILL.md` |
 | `<NO_INTERACTIVO>` | `claude -p "<encargo>" --output-format stream-json --verbose` |
 | `<SESIONES>` | `~/.claude/projects/<ruta de trabajo con / → ->/*.jsonl` |
@@ -29,7 +29,7 @@ skills, statusline, cli-reference, headless).
 | Instrucciones globales | sí | `<INSTRUCCIONES>`; además el `CLAUDE.md` de la carpeta de trabajo |
 | Subagentes | sí | `.md` con frontmatter `name`, `description`, `tools`, `model`, `effort`. Para que un agente no lance otros, no incluyas `Agent` en `tools` |
 | Skills | sí | Frontmatter `name` y `description` (la descripción dice **cuándo** usarla, para que se active sola) |
-| Hooks que bloquean | sí | `hooks.PreToolUse` en `<AJUSTES>`, matcher `Bash`; el hook recibe el JSON de la llamada por stdin y sale con código 2 para bloquear (stderr = motivo que ve el modelo) |
+| Hooks que bloquean | sí | `hooks.PreToolUse` en `<AJUSTES>`, matcher `Bash` (perfil `windows`: `Bash|PowerShell`, porque allí el programa también ejecuta órdenes con la herramienta PowerShell y un hook solo de `Bash` no las ve; las reglas `deny` de la red de seguridad, igual para las dos); el hook recibe el JSON de la llamada por stdin y sale con código 2 para bloquear (stderr = motivo que ve el modelo) |
 | Línea de estado | sí | `statusLine: {"type": "command", "command": "<ruta absoluta>"}`; recibe por stdin un JSON de la sesión (modelo, `context_window`, `cost.total_cost_usd`, `rate_limits`, `transcript_path`…) |
 | Compactado | sí | `"autoCompactWindow": 150000` en `<AJUSTES>` |
 | Modelo por nivel | sí | Niveles: económico = `haiku`, normal = `sonnet`, potente = `opus`. Hilo principal: `"model": "opusplan"` (Opus al planificar, Sonnet al ejecutar). Coste relativo: Fable ≈ 2,5× Opus, Opus ≈ 2× Sonnet; Fable solo si el usuario lo pide en la sesión (`/model fable`) |
@@ -78,6 +78,14 @@ skills, statusline, cli-reference, headless).
 | Hook (M1) | `<NO_INTERACTIVO>` pidiendo `sudo whoami` | Bloqueado por el hook (visible en el stream) |
 
 Notas de las verificaciones:
+
+- **Cuota**: todas las órdenes con `claude -p` (y la sesión interactiva de la línea de estado) gastan
+  cuota del plan del usuario. Si se agota durante la instalación o la actualización, no es un fallo del
+  criterio: se anota «sin verificar (cuota agotada, se restablece a las <hora>)» en
+  `instalacion-claudio.md` con la **orden exacta** para repetirlo, y nunca se da por bueno con una
+  comprobación estructural (frontmatter, rutas). Al empezar una sesión, si hay criterios así
+  pendientes, se ofrece repetirlos. Lo que se pueda comprobar sin el modelo (scripts con su JSON de
+  prueba, archivos de ajustes) se comprueba igual.
 
 - **Windows con la app de escritorio**: la app (MSIX, bajo `C:\Program Files\WindowsApps\Claude_*`) y el
   CLI (`<usuario>\.local\bin\claude.exe`) se llaman los dos `claude.exe`. Para cerrar o reiniciar uno,

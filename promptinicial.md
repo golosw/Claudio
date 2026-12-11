@@ -1,4 +1,4 @@
-# promptinicial.md — Claudio v3.6
+# promptinicial.md — Claudio v3.7
 
 Punto de entrada. Abre tu asistente de terminal en la carpeta donde está este archivo y dile:
 

@@ -41,6 +41,8 @@ que no puedas comprobar va como «no consta»: no lo reconstruyas de memoria. Re
 Recorre `plantillas/cuestionario-capacidades.md` (C1–C14) en la máquina: es lo que permite comparar
 cómo responde cada programa y corregir su adaptador con datos reales. Sus reglas mandan: sesiones
 nuevas para lo que depende del arranque, preguntas sin pistas, copia antes y `diff` al final.
+- Las salidas que se copian como evidencia son las de la orden (stdout); los avisos del programa en
+  stderr (actualizaciones, telemetría) se filtran o se dejan aparte, para que no parezcan el resultado.
 - Copia su tabla resumen en la sección «Capacidades comprobadas» del retorno. Cada discrepancia con
   el adaptador va además a «Problemas», con el cambio propuesto.
 - Si el usuario no quiere gastar el tiempo o el coste, se omite y la sección dice «omitido por el

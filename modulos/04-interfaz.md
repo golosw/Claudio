@@ -67,7 +67,8 @@ las de Claude Code como ejemplo.
 
 ## Seguridad (obligatorio)
 
-- Escucha solo en `127.0.0.1`. Comprueba antes que el puerto esté libre (skill `puertos`).
+- Escucha solo en `127.0.0.1`. Comprueba antes que el puerto esté libre (skill `puertos`). La única
+  excepción es M11 (acceso desde la red local con inicio de sesión), que se instala aparte y a propósito.
 - Valida `Host` y `Origin` en HTTP **y** en WebSocket.
 - Token aleatorio por arranque, exigido en cada petición (cabecera, p. ej. `X-Token`). La página lo
   recibe al cargarse. Si se guarda en la carpeta de datos (p. ej. `datos/.token`) para los scripts
@@ -88,9 +89,11 @@ las de Claude Code como ejemplo.
 |---|---|
 | Chat en streaming | Texto con Markdown completo (tablas, código resaltado). Herramientas usadas mostradas con su entrada, resultado y tiempo, plegadas; no se inventa lo que el CLI no expone |
 | Gráficas | Un bloque de código con lenguaje `grafica` y JSON (`tipo` linea/barras/tarta, `titulo`, `etiquetas`, `series`, `destacados`) se dibuja en la página. El backend añade al prompt del sistema (en Claude Code, `--append-system-prompt`) cómo pedirlas |
-| Archivos | Los archivos que el CLI crea o edita aparecen como tarjeta descargable; adjuntar archivos al mensaje |
+| Archivos | Los archivos que el CLI crea o edita en Escritorio, Documentos o Descargas (resueltas con `xdg-user-dir`) aparecen como tarjeta descargable; los de la carpeta de proyectos no (son trabajo interno: estado, logs, código), salvo los adjuntos de la propia interfaz. El prompt del sistema le dice al modelo que guarde ahí lo que el usuario pida para descargar. Adjuntar archivos al mensaje |
 | Árbol de proyectos | La raíz es la carpeta de proyectos de la instalación (`{{PROYECTOS}}`), leída del archivo de entorno del servicio, nunca una ruta fija en el código; al pasar el cursor, el contenido de su `DESCRIPCION.md` como tooltip |
 | Personalidades | Elegir una de `personalidades/` (se añade al prompt del sistema); crear una nueva por entrevista |
+| Paneles plegables | Personalidades, Proyectos y Memoria se pliegan con su cabecera; el estado se recuerda en el navegador |
+| Grafo de memoria | Solo si M10 está instalado (si no, el backend da 404 y el panel no aparece): miniatura viva en la columna derecha y, al pulsarla, pantalla completa (Escape o «Cerrar» vuelve). El backend importa el módulo instalado y sirve `/grafo/` y `/grafo/datos.json` con su propia CSP (`frame-ancestors 'self'`, sin red externa); la miniatura se descarga al plegarla o al abrir la grande |
 | Skills | Sin botones fijos en la bienvenida. «Añadir skill»: el asistente entrevista (con preguntas de opciones si el CLI las tiene) y crea la skill en `<SKILLS>` (o el procedimiento, según el plan B). «Elegir skills»: el usuario marca cuáles salen como botón (hasta 12), con frases cortas por skill guardadas en la carpeta de datos (una reinstalación no las pisa) |
 | Comandos `/` | Autocompletado de skills y comandos del CLI |
 | Sesiones | Lista de las sesiones del CLI (`<SESIONES>`, si son legibles) para reanudar también las abiertas desde la terminal |
@@ -103,7 +106,7 @@ las de Claude Code como ejemplo.
 | Modelo y esfuerzo | Selector por conversación con los modelos que admite el CLI (y los de un backend propio si lo hay); el elegido se pasa al lanzar el turno |
 | Agentes | Lista de los subagentes instalados con su descripción; al pulsar uno, se inserta un encargo para él |
 | Ajustes | Panel con lo configurable (nombre, carpeta de proyectos, tope de conversaciones en paralelo, tema), guardado en la carpeta de datos |
-| Kit disponible | Al arrancar y una vez al día, consulta la última versión publicada del repositorio del kit (ver `actualizar.md`). Si es mayor que la instalada, muestra un botón «kit vX.Y disponible» que pide al asistente ejecutar la skill `actualizar`. Si no hay marca de instalación, el botón es «Instalar Claudio». Antes de lanzarlo, el botón explica qué hace: instala o actualiza el kit (las instrucciones, skills y agentes del asistente), no la aplicación; fusiona con lo existente tras una copia de seguridad; y desaparece cuando la marca coincide con la última versión. Nunca aplica nada solo |
+| Kit disponible | Al arrancar y una vez al día, consulta la última versión publicada del repositorio del kit (ver `actualizar.md`). Si es mayor que la instalada, muestra un botón «kit vX.Y disponible» que pide al asistente ejecutar la skill `actualizar`. Si no hay marca de instalación, el botón es «Instalar Claudio». Antes de lanzarlo, el botón explica qué hace: instala o actualiza el kit (las instrucciones, skills y agentes del asistente), no la aplicación; fusiona con lo existente tras una copia de seguridad; y desaparece cuando la marca coincide con la última versión. Nunca aplica nada solo. La versión instalada se **lee** de `<CONFIG>/instalacion-claudio.md` (la marca) cada vez que se consulta, nunca se escribe en el código de la interfaz: así, tras actualizar el kit, el botón se apaga sin tocar la interfaz |
 
 **Aspecto**: que funcione no basta; una interfaz de una sola columna con estilos por defecto es la
 queja habitual, y en la prueba de 2026-11-19 (sin exigencia explícita) salió una página con 61 líneas de

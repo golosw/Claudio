@@ -1,5 +1,60 @@
 # CAMBIOS
 
+## v3.7
+
+- **Nuevo módulo M10 — Grafo de memoria** (`modulos/10-memoria-grafo.md`). Índice SQLite generado desde
+  el vault (un nodo por nota, `[[enlaces]]` como aristas), `memoria-grafo search` que devuelve solución y
+  nota de origen, hook que sincroniza al escribir en el vault y vista en red servida en loopback.
+  Probado en uso real: una sesión nueva solo consultaba el grafo con una regla imperativa («lo primero,
+  antes de contestar…»); con la redacción descriptiva lo ignoraba.
+- **M10: búsqueda y filtro de entrada mejorados.** La búsqueda pliega tildes, casa por raíz o inicio de
+  palabra (no por subcadena: `oom` ya no casa con `zoom`), pondera por rareza (IDF), normaliza por longitud
+  y admite sinónimos (base + archivo del usuario). Buscar ya no cuenta como uso: lo cuenta el hook al leer
+  la nota (`usar`). Nuevo `revisar`: al escribir una nota el hook avisa de posible duplicado, de que falta
+  en el índice o, en `errores/`, de secciones Síntoma/Causa/Solución ausentes. Sin nodos `mod/` para
+  archivos genéricos (`app.py`, `install.sh`…) ni para módulos de una sola nota; título sin confundir un
+  `# comentario` de código con el H1. Matcher del hook: `Write|Edit|Read`. Medido sobre un vault real de
+  154 notas con 25 consultas: primer resultado correcto de 18 a 21, entre los tres primeros de 21 a 25.
+- **Interfaz (M4): paneles plegables y grafo de memoria.** Personalidades y Proyectos se pliegan (estado
+  recordado); debajo, si M10 está instalado, una miniatura del grafo que al pulsarla se abre a pantalla
+  completa. Arreglado de paso en la plantilla del grafo: las etiquetas salían desplazadas al mover la cámara.
+- **Interfaz: sin tarjetas de trabajo interno.** Ya no se adjunta como tarjeta descargable cada archivo
+  que el CLI toca en la carpeta de proyectos (salía una por cada retoque de estado o código); solo lo de
+  Escritorio, Documentos y Descargas, y los adjuntos de la interfaz.
+- **Del retorno de una actualización 3.4→3.6 (propuesta #11):**
+  - **Nuevo M11 — Acceso a la interfaz desde la red local** (`modulos/11-acceso-lan.md`): pantalla de
+    entrada propia, cookie firmada, contraseña con PBKDF2, lista de IPs y bloqueadas, límite de intentos y
+    registro con acciones. Es la **única excepción** a «escucha solo en loopback»; la regla de la
+    plantilla de instrucciones, de M4 y de la skill `puertos` la nombra. Añadido respecto a la propuesta:
+    lista de `Host` permitidos (que `Origin` coincida con `Host` no para un *DNS rebinding*) y loopback
+    exento solo si coinciden IP y `Host`.
+  - **Nuevo M12 — Canal de mensajería** (`modulos/12-canal-mensajeria.md`): bot de Telegram por sondeo
+    largo, sin librería, con token en archivo `600`, lista de chats, registro de intentos con
+    Autorizar/Rechazar y espera según `retry_after`. Los permisos no se aprueban por el bot.
+  - **Nuevo M13 — Red de agentes entre instalaciones** (`modulos/13-red-agentes.md`): identidad, rol con
+    revisión por hash, descubrimiento UDP en el puerto de la interfaz con semillas como plan B, sobre
+    deduplicado, llamada validada por código y rastro por flujo. Añadido: el sobre solo se acepta de un
+    agente activo del catálogo cuya IP coincida, y lo que pide permiso espera en el equipo que lo ejecuta.
+  - **Skill `actualizar`**: lleva anotada la versión de `actualizar.md` de la que sale, y `actualizar.md`
+    la regenera si sube o si la anotada es menor o falta (antes una skill podía quedarse en un flujo
+    antiguo sin que la comparación de manifiestos lo notara).
+  - **Adaptador Claude Code**: las verificaciones con `claude -p` gastan cuota; agotada, el criterio queda
+    «sin verificar» con la orden exacta para repetirlo, nunca dado por bueno con una comprobación
+    estructural.
+  - **M4**: la versión instalada del kit se lee de la marca de instalación, no se escribe en el código.
+- **De dos retornos de actualización a 3.6 (propuestas #9, Windows 11, y #10, Ubuntu 26.04):**
+  - **Perfil `windows`: hooks para todas las shells.** El programa ejecuta también con la herramienta
+    PowerShell; un hook registrado solo para `Bash` no la ve. Adaptador Claude Code (matcher
+    `Bash|PowerShell`), M1 y C12.
+  - **C10**: no hay orden no interactiva que liste las definiciones de subagentes; esa parte acepta
+    `NO APLICA` y la prueba es invocarlo o leer `<AGENTES>`. Anotado en el adaptador.
+  - **C12**: el hook de prueba se prueba con un archivo de ajustes propio en la carpeta de pruebas, sin
+    tocar `<AJUSTES>`.
+  - **C14**: copia con contenido oculto (`cp -a origen/. destino/`) y sin contar en el `diff` lo que el
+    programa sincroniza solo (papelera `.trash` de las skills), que daba diferencias falsas.
+  - **Fase 9 (2b)**: la evidencia copiada es la salida de la orden; los avisos del programa en stderr se
+    filtran o van aparte.
+
 ## v3.6
 
 - **Hallazgos de la segunda prueba con retorno** (mismo entorno):

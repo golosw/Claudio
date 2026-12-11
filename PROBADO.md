@@ -28,6 +28,7 @@ Perfil `macos`: sin probar en ningún programa.
 | 2026-11-30 | 3.4→3.5 | actualización | Ubuntu 26.04.1 (el mismo del 2026-11-25) | x86_64 | `linux` | Claude Code 2.1.332 | propuesta #8 |
 | 2026-12-02 | 3.5 | instalación + cuestionario | Ubuntu en USB live | x86_64 | `linux` | Kilo CLI 7.8.40 | prueba del mantenedor |
 | 2026-11-16 a 2026-12-04 | 3.0, 3.3, 3.5, 3.6 | instalación automática en carpeta aislada, sin módulos (3.6: también retorno local con cuestionario; C7 y C14 verificados, C11 solo en sesión interactiva) | Ubuntu 24.04 LTS | x86_64 | `linux` | Claude Code 2.1.x | pruebas del mantenedor |
+| 2026-12-11 | 3.6 + M10 | instalación automática en carpeta aislada con M10 (grafo de memoria): pruebas del módulo 35/35, `sync` idempotente, búsqueda antes de responder citando la nota, hook verificado con entrada simulada; vista de red y hook en sesión interactiva sin confirmar | Ubuntu 24.04 LTS | x86_64 | `linux` | Claude Code 2.1.325 | prueba del mantenedor |
 
 ## Lo que nunca se ha probado
 

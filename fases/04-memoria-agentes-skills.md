@@ -38,8 +38,8 @@ La descripción de cada skill dice **cuándo** usarla, para que se active sola.
 | Skill | Contenido que debe cubrir |
 |---|---|
 | `memoria` | Consultar el vault antes de repetir un diagnóstico o un montaje; cómo guardar una nota: tipo, cuándo merece la pena, formato, actualizar antes que crear, añadirla al índice |
-| `puertos` | Antes de que algo escuche en un puerto TCP: comprobar que está libre (`ss -ltnp` o `lsof`), escuchar solo en `127.0.0.1`, puerto desde configuración o entorno (nunca un literal repartido), parar las vistas previas que ya no se usan |
-| `actualizar` | El flujo de `actualizar.md` de este kit, entero, adaptado: repositorio, versión instalada (de `<CONFIG>/instalacion-claudio.md`), adaptador en uso y carpeta donde se descarga. Es como el asistente busca y aplica versiones nuevas |
+| `puertos` | Antes de que algo escuche en un puerto TCP: comprobar que está libre (`ss -ltnp` o `lsof`), escuchar solo en `127.0.0.1` (excepción: la interfaz con M11 instalado), puerto desde configuración o entorno (nunca un literal repartido), parar las vistas previas que ya no se usan |
+| `actualizar` | El flujo de `actualizar.md` de este kit, entero, adaptado: repositorio, versión instalada (de `<CONFIG>/instalacion-claudio.md`), adaptador en uso y carpeta donde se descarga. Es como el asistente busca y aplica versiones nuevas. Lleva anotada en su cabecera la versión de `actualizar.md` de la que sale (p. ej. `generada desde actualizar.md 3.7`): así una actualización sabe si regenerarla |
 
 ## Lo que ya existe
 
