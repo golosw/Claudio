@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+## v4.1
+
+- **M14 corregido**: el modo por defecto lee las fuentes y repinta solo cada ~10 min, sin consultar nada
+  entre medias (así funciona la implementación de origen); repintar al cambiar la huella es el ajuste
+  opcional `repintar_al_cambiar`. La v4.0 decía «por huella o cada ~10 min» y lo exigía en los criterios.
+- **README** (inglés y español): `git clone --branch v4.1`.
+
 ## v4.0
 
 Cierra la serie en la que el asistente deja de vivir solo en un equipo: grafo
