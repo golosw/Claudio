@@ -1,4 +1,4 @@
-# MANIFIESTO — Claudio v3.7
+# MANIFIESTO — Claudio v3.8
 
 Una fila por apartado. La columna **versión** sube cuando cambia el contenido de ese archivo: una
 actualización (`actualizar.md`) compara esta tabla con la de la versión instalada y aplica solo
@@ -42,9 +42,9 @@ del asistente instalado.
 | M9 Publicar y posicionar en GitHub | `modulos/09-github.md` | 3.6 | opcional |
 | Revisor de secretos y datos personales | `plantillas/revisar-repo.sh` | 3.6 | M9 |
 | M10 Grafo de memoria | `modulos/10-memoria-grafo.md` | 3.7 | opcional |
-| M11 Acceso a la interfaz desde la red local | `modulos/11-acceso-lan.md` | 3.7 | opcional |
-| M12 Canal de mensajería (Telegram) | `modulos/12-canal-mensajeria.md` | 3.7 | opcional |
-| M13 Red de agentes entre instalaciones | `modulos/13-red-agentes.md` | 3.7 | opcional |
+| M11 Acceso a la interfaz desde la red local | `modulos/11-acceso-lan.md` | 3.8 | opcional |
+| M12 Canal de mensajería (Telegram) | `modulos/12-canal-mensajeria.md` | 3.8 | opcional |
+| M13 Red de agentes entre instalaciones | `modulos/13-red-agentes.md` | 3.8 | opcional |
 
 Repositorio: `https://github.com/golosw/Claudio`. Cada versión publicada es una etiqueta `vX.Y`
 (o `vX.Y.Z`); la rama principal es borrador y las instalaciones no la usan.

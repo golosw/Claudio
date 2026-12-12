@@ -1,5 +1,36 @@
 # CAMBIOS
 
+## Sin publicar
+
+## v3.8
+
+- **M13 corregido tras una cadena real entre tres agentes en la LAN** (este kit, otra instalación y un
+  agente de otra implementación): el descubrimiento UDP va en un puerto común con `SO_REUSEADDR`/
+  `SO_REUSEPORT`, no en el HTTP (con él no caben dos copias en un equipo, y el criterio lo exigía); exige
+  M11 activado; las llamadas desde una conversación abierta por un pedido heredan `flujo` y `saltos + 1`;
+  semilla inversa en `/info`; el error de `para` vuelve como turno de seguimiento; nueva pieza «Otros
+  protocolos» (adaptador opcional, conviven, gana el nativo; el otro lado puede no propagar el flujo ni
+  enviar una sola vez, así que la red de seguridad es el límite por IP; esperas síncronas en minutos);
+  criterio nuevo de cadena.
+- **M13, apartado «Agentes» en Ajustes**: catálogo, semillas y botón «Descubrir agentes» (sondeo y `/info`
+  inmediatos, nuevos y vueltos, pausa con 429, datos de la red pintados como texto), con su criterio.
+- **M13, actividad y panel «Agentes»**: `/info` lleva `ocupado` (sin el campo = actividad desconocida), `GET /api/red/actividad` y panel en la columna lateral con este equipo (conversaciones y subagentes en uso) y la red, cada uno disponible, trabajando o no disponible; con su criterio.
+- **M13, «Descubrir» con ventana de escucha**: los agentes de otra implementación pueden no contestar al
+  sondeo y aparecer solo en su anuncio (~20 s en la prueba real), así que el botón escucha algo más que el
+  anuncio más lento (p. ej. 25 s), informa mientras tanto y una segunda pulsación conserva la foto inicial.
+  El panel lateral lleva el mismo botón. Criterios: vecino que solo se anuncia tarde; vecino que solo
+  contesta al sondeo encontrado desde el panel.
+- **M13, banco de pruebas aislado de la instalación en uso**: puerto de descubrimiento propio y adaptadores
+  de otros protocolos apagados (una copia de prueba acabó en el catálogo real); la configuración de prueba
+  la crea el script que prepara las copias; criterio «ningún agente ajeno en el catálogo».
+- **M11, entrada desde otro equipo**: con `Referrer-Policy: no-referrer` el navegador envía el formulario
+  con `Origin: null` y la regla de `Origin` lo rechazaba; la pantalla de entrada lleva `same-origin` y
+  `Origin: null` sigue sin aceptarse. Errores y 429 en la misma pantalla. La contraseña solo se cambia desde
+  loopback, impuesto en el servidor. Criterios: formulario enviado desde un navegador real; cambio de
+  contraseña desde la red → 403.
+- **M11 y M12**: secretos en un sistema de archivos sin permisos POSIX (exFAT…) → carpeta de secretos
+  aparte o fallo visible al arrancar; `chmod` allí no da error pero no protege.
+
 ## v3.7
 
 - **Nuevo módulo M10 — Grafo de memoria** (`modulos/10-memoria-grafo.md`). Índice SQLite generado desde

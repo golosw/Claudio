@@ -22,7 +22,7 @@ Telegram**. Es enviar datos fuera de la máquina; el usuario decide qué convers
 | Pieza | Comportamiento |
 |---|---|
 | Transporte | `getUpdates` con sondeo largo de 25 s y `sendMessage`, con la biblioteca HTTP estándar del runtime (en Python, `urllib`), en un hilo aparte del backend. Sin librería de Telegram |
-| Token | Lo crea el usuario con BotFather y lo pega en Ajustes de la interfaz, **nunca en el chat**. Vive con el offset y la conversación de cada chat en un archivo de la carpeta de datos con permisos `600`. La API de ajustes solo dice si hay token (`configurado: sí/no`), nunca lo devuelve |
+| Token | Lo crea el usuario con BotFather y lo pega en Ajustes de la interfaz, **nunca en el chat**. Vive con el offset y la conversación de cada chat en un archivo de la carpeta de datos con permisos `600` (si la carpeta está en un sistema sin permisos POSIX, la misma carpeta de secretos que M11, o fallo visible). La API de ajustes solo dice si hay token (`configurado: sí/no`), nunca lo devuelve |
 | Ajustes | Activar al arrancar, token, IDs de chat permitidos, modelo propio (vacío = el general). Guardar recarga el bot **en caliente**, sin reiniciar el servicio, y solo si cambió alguno de esos cuatro |
 | Alcance | Solo chats **privados** y solo los IDs de la lista. Sin IDs, no se procesa ningún mensaje. Grupos y canales se ignoran |
 | Comandos | `/id` responde a cualquiera con su ID de chat (para darse de alta); `/nuevo` empieza conversación nueva; `/ayuda` los lista. Nada más se atiende fuera de la lista |
