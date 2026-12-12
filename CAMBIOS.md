@@ -2,6 +2,22 @@
 
 ## Sin publicar
 
+## v4.0
+
+Cierra la serie en la que el asistente deja de vivir solo en un equipo: grafo
+de memoria (M10), acceso desde la red local (M11), canal de mensajería (M12) y red de agentes (M13),
+añadidos en v3.7 y corregidos en v3.8 tras probarlos en una red real; ahora, fondo vivo con su estado (M14).
+
+- **M14 nuevo: fondo vivo con el estado del asistente** (sesiones del CLI, agentes de M4/M13, proyectos con
+  `ESTADO.md`, grafo de M10, CPU, RAM, GPU, discos y servicios). Imagen fija por defecto, repintada por
+  huella o cada ~10 min, porque animar costó ~65 % de un núcleo al escritorio frente a ~0,1 % en fijo;
+  animación opcional. Recoge las trampas de la implementación de origen: GNOME solo relee si cambia la
+  URI, fotogramas en memoria temporal, grafo con posiciones guardadas, degradado a 1/4 de resolución,
+  coordenadas enteras en Pillow, servicio con techo de memoria y CPU, y retirar el manifiesto de la
+  extensión al volver.
+- **README** (inglés y español): `git clone --branch v4.0` (decía v3.4), módulos M1-M14 (decía M1-M9) y
+  lista completa de módulos opcionales.
+
 ## v3.8
 
 - **M13 corregido tras una cadena real entre tres agentes en la LAN** (este kit, otra instalación y un

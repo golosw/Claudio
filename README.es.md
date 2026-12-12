@@ -17,7 +17,7 @@ cualquier otro: lo que el programa no permita se degrada de forma visible. Dónd
 ## Instalar
 
 1. Descarga la [última versión](https://github.com/golosw/Claudio/releases/latest) (*Source code*) y
-   descomprímela, o `git clone --branch v3.4 https://github.com/golosw/Claudio`.
+   descomprímela, o `git clone --branch v4.0 https://github.com/golosw/Claudio`.
 2. Abre tu asistente de terminal en esa carpeta y escribe:
 
    > Lee `promptinicial.md` y síguelo.
@@ -45,7 +45,7 @@ las actualizaciones llegan de aquí.
 | `adaptadores/` | Traducción de cada asistente de terminal (rutas, formatos, capacidades) |
 | `plantillas/` | Plantillas: instrucciones permanentes, informe de retorno |
 | `aportaciones/` | Informes de retorno enviados por los usuarios |
-| `modulos/` | Módulos opcionales (M1-M9) |
+| `modulos/` | Módulos opcionales (M1-M14) |
 | `actualizar.md` | Flujo de actualización desde este repositorio |
 | `CAMBIOS.md` | Cambios por versión |
 

@@ -17,7 +17,7 @@ What you end up with:
 | **Orchestration** | The main session decides and integrates; scoped subagents (explorer, implementer, verifier, agent architect) do sweeps and bounded work. |
 | **Self-built tools** | When a task keeps repeating, it creates a new agent or skill for it, with frontmatter, permissions and a real test. |
 | **Golden rules** | Nothing is "done" without a real test, no swallowed errors, secrets never in chat or code, long jobs detached with logs. |
-| **Optional modules** | Graphical privilege elevation + safety hook, automatable browser, auxiliary personas, desktop UI, system audit, local small model, advanced agents. |
+| **Optional modules** | Graphical privilege elevation + safety hook, automatable browser, auxiliary personas, desktop UI, system audit, extended permissions, local small model, advanced agents, GitHub publishing, memory graph, LAN access to the UI, messaging channel (Telegram), agent network between installations, live wallpaper with the assistant's status. |
 
 ## Why a spec kit instead of code
 
@@ -42,7 +42,7 @@ flowchart TD
 ## Install
 
 1. Download the [latest release](https://github.com/golosw/Claudio/releases/latest) (*Source code*) and
-   unzip it, or `git clone --branch v3.4 https://github.com/golosw/Claudio`.
+   unzip it, or `git clone --branch v4.0 https://github.com/golosw/Claudio`.
 2. Open your terminal assistant in that folder and type:
 
    > Read `promptinicial.md` and follow it.
@@ -75,7 +75,7 @@ published manifest with yours and applies only the changed sections, with your c
 | `MANIFIESTO.md` | Sections, per-section version, mandatory or optional |
 | `fases/` | Install phases 0-9 |
 | `adaptadores/` | Per-assistant translation (paths, formats, capabilities) |
-| `modulos/` | Optional modules M1-M9 |
+| `modulos/` | Optional modules M1-M14 |
 | `plantillas/` | Templates: permanent instructions, feedback report |
 | `aportaciones/` | Feedback reports sent by users |
 | `actualizar.md` | Update flow from this repository |

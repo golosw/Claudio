@@ -1,4 +1,4 @@
-# MANIFIESTO — Claudio v3.8
+# MANIFIESTO — Claudio v4.0
 
 Una fila por apartado. La columna **versión** sube cuando cambia el contenido de ese archivo: una
 actualización (`actualizar.md`) compara esta tabla con la de la versión instalada y aplica solo
@@ -45,6 +45,7 @@ del asistente instalado.
 | M11 Acceso a la interfaz desde la red local | `modulos/11-acceso-lan.md` | 3.8 | opcional |
 | M12 Canal de mensajería (Telegram) | `modulos/12-canal-mensajeria.md` | 3.8 | opcional |
 | M13 Red de agentes entre instalaciones | `modulos/13-red-agentes.md` | 3.8 | opcional |
+| M14 Fondo vivo con el estado del asistente | `modulos/14-fondo-estado.md` | 4.0 | opcional |
 
 Repositorio: `https://github.com/golosw/Claudio`. Cada versión publicada es una etiqueta `vX.Y`
 (o `vX.Y.Z`); la rama principal es borrador y las instalaciones no la usan.

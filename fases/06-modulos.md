@@ -24,6 +24,7 @@ preguntarlos.
 | M11 Acceso desde la red local | `modulos/11-acceso-lan.md` | linux, macos, windows (necesita M4) | Solo si quiere usar la interfaz desde otro equipo de su red; es la excepción a «solo loopback» y se dice así |
 | M12 Canal de mensajería | `modulos/12-canal-mensajeria.md` | linux, macos, windows (necesita M4) | Si quiere hablar con el asistente desde fuera de casa sin abrir puertos; los mensajes pasan por Telegram |
 | M13 Red de agentes | `modulos/13-red-agentes.md` | linux, macos, windows (necesita M4 y M11) | Solo con dos o más instalaciones en la misma red |
+| M14 Fondo vivo | `modulos/14-fondo-estado.md` | linux con GNOME (otros: solo imagen fija, sin verificar) | Si quiere ver de un vistazo sesiones, agentes, proyectos, grafo y máquina; avisar de que se ve al compartir pantalla |
 
 En un equipo virgen, M5 va primero porque sus hallazgos (sistema sin soporte, poca RAM, sin
 escritorio) cambian qué otros encajan. En un **equipo gestionado** (Fase 0), dilo al ofrecer M1, M5 y
