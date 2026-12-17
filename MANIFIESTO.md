@@ -1,4 +1,4 @@
-# MANIFIESTO — Claudio v4.1
+# MANIFIESTO — Claudio v4.2
 
 Una fila por apartado. La columna **versión** sube cuando cambia el contenido de ese archivo: una
 actualización (`actualizar.md`) compara esta tabla con la de la versión instalada y aplica solo

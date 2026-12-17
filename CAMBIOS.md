@@ -1,6 +1,6 @@
 # CAMBIOS
 
-## Sin publicar
+## v4.2
 
 - **Interfaz (M4): sugerencia de siguiente acción, cajón móvil y capturas**: sugerencia sombreada en el campo de entrada
   (`--prompt-suggestions true`, evento WS `sugerencia`, ajuste `sugerencias`; Tab/→ la acepta, nunca se envía sola);
