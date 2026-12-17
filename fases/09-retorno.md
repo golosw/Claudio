@@ -109,6 +109,8 @@ Por orden, según lo que haya:
    como cuerpo de la incidencia **el informe entero** (no un resumen ni la ruta del archivo, que nadie
    más puede abrir), con el título anterior. Las recetas van a continuación, cada una con su título.
    Si no caben, que abra una incidencia por receta citando la primera.
+2b. **Con `gh` pero sin `git`** (p. ej. Termux): sin crear rama en local. Abre una incidencia con el informe
+   entero (`gh issue create`), o crea la rama y el archivo por la API (`gh api` sobre `git/refs` y `contents`).
 3. **Sin cuenta**: queda en local; dile la ruta por si quiere enviarlo de otra forma.
 
 Al terminar, enseña el enlace de la propuesta o de la incidencia. Si falla, dilo con el error real; el

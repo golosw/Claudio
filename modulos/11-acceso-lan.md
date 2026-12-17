@@ -36,7 +36,8 @@ escrita (ver la plantilla), no se borra.
 | Cortafuegos | Si el equipo tiene uno activo, la regla que abre el puerto **solo a la subred local** se propone con la orden exacta y se aplica únicamente con confirmación expresa del usuario en ese momento (toca la red del equipo). Nunca se abre a todo |
 | Ajustes | Activado, usuario, contraseña, lista de IPs, bloqueadas, `Host` extra. Cambiar la escucha pide reiniciar el servicio (dilo; con el proceso desacoplado de `actualizar.md` si la conversación corre sobre la propia interfaz) |
 
-El resto de la seguridad de M4 (CSP, vetos de rutas y de credenciales, también para las herramientas
+La CSP de M4 fija `connect-src ws://127.0.0.1:<p> ws://localhost:<p>`, que bloquea el WebSocket desde la red:
+se genera **por petición** con el `Host` ya validado. El resto de la seguridad de M4 (CSP, vetos de rutas y de credenciales, también para las herramientas
 del CLI) sigue igual. Quien entra desde la red usa el mismo asistente con los mismos permisos: las
 peticiones de permiso le llegan como diálogo igual que en local.
 
@@ -69,7 +70,8 @@ a la que se llega por la IP de red del equipo, que hace de «otro ordenador»:
 - Con la lista de IPs vacía entra; con una lista que no incluye la IP de prueba, 403; bloquear esa IP la
   rechaza aunque esté en la lista; desbloquearla la devuelve.
 - Seis contraseñas malas seguidas desde la misma IP → la sexta da 429.
-- WebSocket con `Origin` distinto de `Host` → rechazado.
+- WebSocket con `Origin` distinto de `Host` → rechazado; desde la IP de red, con sesión, el WebSocket conecta (CSP por petición).
+- Las pruebas que necesitan el token lo sacan del `<meta name="token">` de la portada, desde loopback (la red de seguridad de M1 veta leer su archivo).
 - El registro muestra los intentos y no contiene ninguna contraseña probada.
 - Desde otro equipo real de la red, abrir la interfaz y entrar: lo confirma el usuario (si no hay otro
   equipo, «sin verificar» en el `ESTADO.md` de la interfaz).

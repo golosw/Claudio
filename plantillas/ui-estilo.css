@@ -119,6 +119,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .menu button:hover { background: var(--borde-suave); }
 .peligro { color: var(--error); }
 .solo-estrecho, .solo-movil { display: none; }
+.aviso-turno { font-size: 12px; color: var(--aviso); padding: 4px 2px; }
 
 #barra-busqueda { display: flex; gap: 10px; align-items: center; padding: 8px 20px; border-bottom: 1px solid var(--borde-suave); }
 #barra-busqueda input { flex: 1; padding: 7px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--tarjeta); }
@@ -330,7 +331,15 @@ input:not([type]), input[type=text], select, textarea { border: 1px solid var(--
   #mensajes { padding: 12px 14px; }
   .fila-entrada { gap: 6px; }
   .entrada, #texto { min-width: 0; }
-  #sel-modelo { max-width: 88px; }
+  /* el selector de modelo baja a su propia fila: si no, aplasta el cuadro de mensaje */
+  .entrada { flex-wrap: wrap; }
+  #texto { flex: 1 1 100%; }
+  #sel-modelo { flex: 1 0 100%; max-width: none; order: 2; }
+  /* cabecera: solo lo imprescindible, para que el título no se reduzca a "A." */
+  .cab-chat { gap: 6px; padding: 12px; }
+  .cab-chat h1 { flex: 1; min-width: 0; }
+  .cab-chat .ico-titulo, #contador-archivos, #btn-remoto { display: none; }
+  .cab-chat .etiqueta { white-space: nowrap; }
   .enviar, #btn-adjuntar { flex: none; }
   #btn-exportar, #renombrar { display: none; } /* siguen en el menú ⋮ */
 }
@@ -443,3 +452,36 @@ input:not([type]), input[type=text], select, textarea { border: 1px solid var(--
 #lista-conv li .insignia.cola { background: transparent; border: 2px solid var(--borde); }
 @keyframes late { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { #lista-conv li .insignia.trabajando { animation: none; } }
+
+/* Progreso de subskills: visible fuera del acordeón de actividad */
+.panel-subskills { position: fixed; right: 18px; bottom: 90px; z-index: 60; display: flex;
+  flex-direction: column; gap: 8px; max-width: 300px; pointer-events: none; }
+.tarjeta-subskill { pointer-events: auto; display: flex; gap: 10px; align-items: flex-start;
+  background: var(--tarjeta); border: 1px solid var(--acento-borde); border-radius: var(--radio);
+  box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 10px 12px; animation: aparece-subskill .18s ease-out; }
+.tarjeta-subskill .ico-subskill { flex: none; color: var(--acento); margin-top: 2px; }
+.tarjeta-subskill .cuerpo { min-width: 0; flex: 1; }
+.tarjeta-subskill .titulo { font-size: 12.5px; font-weight: 600; color: var(--texto); }
+.tarjeta-subskill .desc { font-size: 12px; color: var(--texto-2); margin-top: 1px;
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.tarjeta-subskill .barra { margin-top: 7px; height: 4px; border-radius: 3px; background: var(--borde-suave);
+  overflow: hidden; }
+.tarjeta-subskill .relleno { height: 100%; width: 40%; border-radius: 3px; background: var(--acento);
+  animation: avanza-subskill 1.1s ease-in-out infinite; }
+@keyframes aparece-subskill { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes avanza-subskill { 0% { width: 12%; margin-left: 0%; } 50% { width: 55%; margin-left: 30%; } 100% { width: 12%; margin-left: 88%; } }
+
+/* ---------- Paneles plegables de la columna derecha + grafo de memoria ---------- */
+.cuerpo-panel { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.cab-panel > button.plegar { margin-left: -4px; margin-right: -4px; padding: 4px; background: none; border: 0; cursor: pointer; color: var(--texto-2); display: flex; }
+.cab-panel h2 { cursor: pointer; user-select: none; }
+.chevron { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -3px 2px 0; transition: transform .15s; }
+.panel.plegada .chevron { transform: rotate(-45deg); margin-top: 0; }
+.panel.plegada .cuerpo-panel { display: none; }
+.panel.plegada .cab-panel { padding-bottom: 2px; }
+.panel.crece.plegada { flex: 0 0 auto; }
+#panel-grafo[hidden], #grafo-completo[hidden] { display: none; }
+.mini-grafo { height: 210px; border-radius: 10px; overflow: hidden; border: 1px solid var(--borde-suave); background: #0b1020; }
+.mini-grafo iframe, #grafo-completo iframe { width: 100%; height: 100%; border: 0; display: block; }
+#grafo-completo { position: fixed; inset: 0; z-index: 200; background: #0b1020; }
+#ses-modelos, #ses-lista { overflow-x: auto; }  /* la tabla ancha desplaza dentro de su caja, no se corta */

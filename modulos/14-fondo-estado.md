@@ -49,7 +49,12 @@ No es clicable: lo tapan iconos y ventanas, así que no se diseña nada que haya
 3. Comprueba Pillow y numpy; instala desde el repositorio oficial si faltan.
 4. Detecta resolución, discos montados, GPU y qué fuentes existen (M4, M10, M13) y escribe la
    configuración. Guarda el fondo actual para poder volver.
-5. Construye el pintor y el servicio; prueba primero una vuelta suelta que deje la imagen en un archivo,
+5. **Parte de la plantilla, no de cero**: copia `plantillas/fondo-estado/` (`pintar.py`, `datos.py`,
+   `fondo_estado.py`, `config.ejemplo.json`; ver su `README.md`) y adáptala: rellena la configuración
+   con lo detectado (asistente, equipo, puerto de la interfaz, carpeta base, `fuentes` activas) y
+   ajusta solo lo que la máquina exija (márgenes, discos, servicios). Reescribir el pintor desde la
+   prosa de este módulo da un fondo más pobre que el de referencia: no lo hagas. Construye el servicio;
+   prueba primero una vuelta suelta que deje la imagen en un archivo,
    sin tocar el fondo, y enséñasela al usuario.
 6. Activa el servicio. Animación solo si el usuario la pide, diciendo el coste medido.
 7. Línea del módulo en «Módulos instalados» de `<INSTRUCCIONES>`: dónde viven código, configuración y
@@ -70,5 +75,11 @@ No es clicable: lo tapan iconos y ventanas, así que no se diseña nada que haya
 - Tras una hora: pico de memoria del servicio por debajo del techo y cero reinicios.
 - Los fotogramas están en la memoria temporal del usuario, no en el disco de trabajo.
 - Desactivar restaura el fondo anterior y la extensión, si la hay, deja de animar.
+- **Comparación con la referencia**: genera una vuelta suelta con datos reales y compárala con
+  `plantillas/fondo-estado/referencia/fondo-referencia.png` (datos de demostración). Deben coincidir
+  composición, tarjetas (agentes, proyectos, sistema), grafo con nodos y enlaces, tipografía y jerarquía
+  de color. Si el resultado es visiblemente más pobre (sin grafo, sin tarjetas, texto plano), no se da
+  por terminado: señala la diferencia y corrígela. La referencia es el listón de calidad, no un diseño
+  a copiar píxel a píxel.
 - Lo visual lo confirma el usuario en su pantalla (legible, nada bajo el dock ni los iconos); sin esa
   confirmación queda «sin verificar» en el `ESTADO.md` del módulo.

@@ -40,6 +40,23 @@ las de Claude Code como ejemplo.
 - **Escritura de los JSON** (conversaciones, ajustes): atómica, con un temporal de nombre **único** en la
   misma carpeta (`mkstemp`), `fsync` y `os.replace` (o su equivalente). Un temporal de nombre fijo falla
   con varios escritores: otro hilo llega a leer el archivo vacío.
+- **Listado resistente a JSON ilegibles**: `GET /api/conversaciones` recorre los archivos y **omite** el que no
+  se puede leer (JSON truncado, codificación rota) en vez de devolver 500 y dejar la interfaz sin lista.
+  No es un `except` mudo: el fallo se escribe en el log del servicio con el **nombre del archivo** y el
+  error (`conversación ilegible, omitida del listado: <archivo> (<error>)`), y solo se capturan los errores
+  de lectura/decodificación esperables, no `Exception`. Abrir esa conversación concreta sí devuelve error
+  visible. Con la escritura atómica de arriba no debería aparecer; esto cubre archivos dañados por un
+  corte o editados a mano.
+- **Sugerencia de la siguiente acción** (como en el CLI): tras cada turno completado, el cuadro de
+  entrada muestra en **texto sombreado** (placeholder atenuado, no texto real) la acción que el modelo
+  propone a continuación; `Tab` (o `→` con el cursor al final) la acepta y la escribe en el cuadro,
+  escribir cualquier cosa la oculta, y nunca se envía sola. Se obtiene lanzando el CLI con
+  `--prompt-suggestions true` en modo no interactivo (Claude Code ≥ 2.1.3xx: comprobado con 2.1.325, emite
+  `{"type":"prompt_suggestion","suggestion":"…","uuid":…,"session_id":…}` **después** del `result`, así que
+  el turno no se da por cerrado hasta leer ese mensaje o hasta fin de proceso). El backend lo reenvía por
+  el WebSocket como `{"tipo":"sugerencia","conversacion":id,"texto":"…"}` (ver `plantillas/ui-api.md`) y
+  lo guarda en la conversación para que reaparezca al reabrirla si el último turno es el suyo. Si el CLI
+  no admite la opción, no se pasa y la función no aparece (sin error). Se desactiva en Ajustes.
 - **Conversaciones en paralelo**: cambiar de conversación o abrir una nueva **no para** el trabajo de
   la anterior. Por eso el proceso del CLI no pertenece a la conexión WebSocket, sino a la conversación:
   - el backend lleva un registro de turnos en curso por conversación (proceso, estado y búfer de
@@ -73,7 +90,7 @@ las de Claude Code como ejemplo.
 - Token aleatorio por arranque, exigido en cada petición (cabecera, p. ej. `X-Token`). La página lo
   recibe al cargarse. Si se guarda en la carpeta de datos (p. ej. `datos/.token`) para los scripts
   locales, toda comprobación de salud o de despliegue lo envía (sin él recibe 403 y parece una caída), y
-  nunca se copia de una instancia a otra.
+  nunca se copia de una instancia a otra. Si una red de seguridad (M1) veta leer ese archivo, las pruebas sacan el token del `<meta name="token">` de la portada, pedida desde loopback.
 - Cabecera CSP restrictiva.
 - Las rutas que puede leer o servir (árbol de archivos, adjuntos) están acotadas a la carpeta de
   proyectos. Los archivos de credenciales (`.env*`, claves, `~/.ssh`, `~/.aws`…) quedan vetados aunque
@@ -89,7 +106,7 @@ las de Claude Code como ejemplo.
 |---|---|
 | Chat en streaming | Texto con Markdown completo (tablas, código resaltado). Herramientas usadas mostradas con su entrada, resultado y tiempo, plegadas; no se inventa lo que el CLI no expone |
 | Gráficas | Un bloque de código con lenguaje `grafica` y JSON (`tipo` linea/barras/tarta, `titulo`, `etiquetas`, `series`, `destacados`) se dibuja en la página. El backend añade al prompt del sistema (en Claude Code, `--append-system-prompt`) cómo pedirlas |
-| Archivos | Los archivos que el CLI crea o edita en Escritorio, Documentos o Descargas (resueltas con `xdg-user-dir`) aparecen como tarjeta descargable; los de la carpeta de proyectos no (son trabajo interno: estado, logs, código), salvo los adjuntos de la propia interfaz. El prompt del sistema le dice al modelo que guarde ahí lo que el usuario pida para descargar. Adjuntar archivos al mensaje |
+| Archivos | Los archivos que el CLI crea o edita en Escritorio, Documentos o Descargas (resueltas con `xdg-user-dir`) aparecen como tarjeta descargable (el endpoint de archivos sirve esas tres carpetas, además de la de proyectos y los adjuntos, con los mismos vetos de rutas y credenciales; si solo sirve las dos últimas, las tarjetas no se pueden descargar); los de la carpeta de proyectos no (son trabajo interno: estado, logs, código), salvo los adjuntos de la propia interfaz. El prompt del sistema le dice al modelo que guarde ahí lo que el usuario pida para descargar. Adjuntar archivos al mensaje |
 | Árbol de proyectos | La raíz es la carpeta de proyectos de la instalación (`{{PROYECTOS}}`), leída del archivo de entorno del servicio, nunca una ruta fija en el código; al pasar el cursor, el contenido de su `DESCRIPCION.md` como tooltip |
 | Personalidades | Elegir una de `personalidades/` (se añade al prompt del sistema); crear una nueva por entrevista |
 | Paneles plegables | Personalidades, Proyectos y Memoria se pliegan con su cabecera; el estado se recuerda en el navegador |
@@ -110,7 +127,9 @@ las de Claude Code como ejemplo.
 
 **Aspecto**: que funcione no basta; una interfaz de una sola columna con estilos por defecto es la
 queja habitual, y en la prueba de 2026-11-19 (sin exigencia explícita) salió una página con 61 líneas de
-CSS. Por eso el aspecto **no se inventa: se copia de dos plantillas del kit**.
+CSS. Por eso el aspecto **no se inventa: se copia de las plantillas del kit** (HTML, CSS y, desde la
+versión siguiente a 4.2, también el JS del front-end: sin él, cada instalación reinventaba ~1800 líneas
+de `app.js` y salía una interfaz visiblemente más pobre que la de referencia).
 - `plantillas/ui-esqueleto.html` → `static/index.html`: barra lateral plegable (conversaciones con búsqueda,
   proyectos, personalidades), zona de chat con el cuadro de entrada fijo abajo, selector de modelo
   `#sel-modelo` y las vistas de agentes, skills, modelos, sesiones y ajustes. Sus `id` son el contrato:
@@ -121,7 +140,18 @@ CSS. Por eso el aspecto **no se inventa: se copia de dos plantillas del kit**.
 - Además: código con resaltado servido en local (sin librerías desde una CDN: la CSP lo exige), Intro
   envía, Mayús+Intro salto de línea, Esc cierra diálogos, estados visibles (escribiendo, herramienta en
   curso con su tiempo, error).
-- El nombre visible del asistente se rellena desde la configuración; las plantillas no llevan ninguno.
+- `plantillas/ui-js/` (`app.js`, `acceso.js`, `agentes.js`, `canal.js`, `panel-agentes.js`, `iconos.js`,
+  `logo.svg`; ver su `README.md`) → `static/`, **sin reescribirlos**: se copian y se adaptan solo en lo que
+  la máquina exija. Las librerías de `vendor/` (marked, DOMPurify, highlight.js, Chart.js) se descargan
+  con la versión indicada en ese README y se sirven en local.
+- `plantillas/ui-api.md` es el **contrato del backend**: rutas, parámetros, respuestas y formato de los
+  eventos del WebSocket que ese JS espera. El backend se escribe contra él (los endpoints marcados
+  OBLIGATORIO siempre; los de módulo, solo si el módulo está instalado). Si el backend no cumple el
+  contrato, la interfaz falla en silencio en esa pantalla: se prueba cada endpoint (ver criterios).
+- `plantillas/ui-referencia/`: capturas de la interfaz de referencia con datos de demostración. Son el
+  listón de calidad (ver criterios), no un diseño a calcar.
+- El nombre visible del asistente se rellena desde la configuración (`GET /api/ajustes`); las plantillas
+  no llevan ninguno.
 - Que se vea bien no lo mide el número de líneas: se comprueba con capturas reales (ver criterios).
 
 **Cómo construirla**: es el módulo más grande del kit (una interfaz completa ronda varios miles de
@@ -187,6 +217,19 @@ Pruébala con un **navegador automatizado** recorriendo el flujo real (M2 si est
 - Una petición de permiso de una conversación en segundo plano aparece marcada en la lista y se puede
   responder al abrirla.
 - Superar el tope de conversaciones activas deja el turno en cola visible, sin error.
+- **Listado con un archivo roto**: se trunca a mano un JSON de conversación en una copia de la carpeta de
+  datos; `GET /api/conversaciones` devuelve 200 con las demás, y el log nombra el archivo roto (se
+  muestra la línea). Con un temporal de nombre único y `fsync` antes de `os.replace`, dos guardados
+  simultáneos de la misma conversación no dejan un archivo vacío (prueba con hilos, anotada).
+- **Sugerencia**: tras un turno, `#entrada` muestra el texto sombreado de la sugerencia, `Tab` lo acepta y
+  escribir lo oculta (comprobado con el navegador automatizado, con la captura).
+- **Contrato de API**: con el servicio en marcha, cada ruta OBLIGATORIA de `ui-api.md` responde con
+  la forma documentada (se prueba con `curl` y se anota la orden y el código devuelto), y al abrir la
+  interfaz con el navegador automatizado la consola no muestra errores JS ni respuestas 404/500.
+- **Comparación con la referencia**: las capturas de tu instalación (conversación abierta, panel de
+  skills, panel de agentes, vista móvil, sugerencia, tema oscuro, Modelos, Sesiones, Ajustes y lectura en voz) se comparan con `plantillas/ui-referencia/`. Si falta
+  funcionalidad visible (paneles, insignias, streaming de herramientas, resaltado de código) o el
+  aspecto es más pobre, no está terminado: corrígelo, no lo entregues como «primera versión».
 - **Aspecto** (con el navegador automatizado que haya en el equipo, p. ej. el de M2; si no hay ninguno, el
   usuario mira las capturas y se anota «sin verificar» en el `ESTADO.md` de la interfaz): a 1300 px y a 360 px la página tiene
   barra lateral (a 360 px, como cajón que se abre con `#btn-lateral`, con fondo opaco), zona de chat y

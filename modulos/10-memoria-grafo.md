@@ -52,7 +52,7 @@ El vault sigue siendo la fuente de verdad. La base de datos es un índice: se pu
       activa del mismo tipo, más un poco por palabras compartidas en la cabecera.
     - La nota no está enlazada en `INDICE.md` (vale `[[nota]]` o `[[carpeta/nota]]`).
     - En `errores/`, falta alguna sección Síntoma / Causa / Solución. Se aceptan encabezados `#` o
-      `**negrita**` y sinónimos (`Problema`, `Diagnóstico`, `Arreglo`, `Regla`…).
+      `**negrita**` (también con dos puntos dentro, `**Síntoma:**`, y con viñeta delante) y sinónimos (`Problema`, `Diagnóstico`, `Arreglo`, `Regla`…).
   - `show ID`, `list [--tipo …]`, `add`, `set ID --solucion …`, `replace --old-id … --version N`
     (versiona y archiva la anterior), `archivar-inactivos`.
   - Extracción del título: el primer `# H1` fuera de bloques de código; si no hay, `titulo`/`title` del
@@ -99,6 +99,7 @@ El vault sigue siendo la fuente de verdad. La base de datos es un índice: se pu
   `fuente` y responde citándola; si no, dilo y sigue».
 - La skill `memoria` (Fase 4) remite al grafo primero y a `grep` como respaldo, tanto al consultar como
   al comprobar si ya hay nota antes de crear otra, y dice qué hacer con cada aviso de `revisar`.
+- **Permiso**: propón al usuario la regla `allow` exacta `Bash(memoria-grafo:*)` en los ajustes (el asistente no la escribe él mismo). Sin ella, en modo no interactivo (`-p`) la orden se deniega y la sesión responde sin la nota; el criterio «una sesión nueva consulta el grafo» solo cuenta como cumplido con la regla puesta.
 - Línea del módulo en «Módulos instalados» con dónde viven código, base y hook.
 
 ## Criterios de aceptación

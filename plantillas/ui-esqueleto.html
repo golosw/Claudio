@@ -4,7 +4,7 @@
      `#sel-modelo`, vistas de agentes `#vista-agentes`, skills, modelos, sesiones y ajustes `#vista-ajustes`).
      Sustituye `__CLAUDIO_TOKEN__` en el servidor por el token de cada arranque. El nombre visible
      del asistente se rellena desde la configuración (`#nombre-activo`, `<title>`), nunca fijo aquí.
-     Estilos: `ui-estilo.css`, sin tocar. Las hojas de `vendor/` (resaltado de código) se sirven en local.
+     Estilos: `ui-estilo.css` (servir como `estilo.css`). Las hojas de `vendor/` (resaltado de código) se sirven en local.
      En pantallas estrechas (≤760 px) `#btn-lateral` alterna la clase `visible` de `#lateral` (cajón) y
      `#btn-panel` la de `#derecha`; al elegir una conversación en el cajón, quita `visible`. -->
 <!doctype html>
@@ -56,7 +56,7 @@
       <header class="cab-chat">
         <button id="btn-lateral" class="ico-btn solo-movil" title="Conversaciones y proyectos"><i data-ico="chat"></i></button>
         <i data-ico="reloj" class="ico-titulo"></i>
-        <h1 id="titulo-conv">Nueva conversación</h1><span id="etq-modo" class="etiqueta" hidden></span>
+        <h1 id="titulo-conv">Nueva conversación</h1><span id="etq-modo" class="etiqueta" hidden></span><span id="contador-archivos" class="etiqueta" hidden title="Archivos creados/modificados en esta conversación"></span>
         <button id="renombrar" class="ico-btn peq" title="Renombrar"><i data-ico="lapiz"></i></button>
         <div class="acciones">
           <button id="btn-avanzado" class="ico-btn" title="Modo avanzado: ver qué está haciendo por dentro"><i data-ico="cerebro"></i></button>
@@ -87,6 +87,7 @@
         <div id="menu-comandos" class="menu-comandos" hidden></div>
         <div id="ayuda-comando" class="ayuda-comando" hidden></div>
         <div id="adjuntos-pend"></div>
+        <div id="aviso-turno" class="aviso-turno" hidden></div>
         <div class="fila-entrada">
           <button id="btn-adjuntar" class="ico-btn borde" title="Adjuntar archivo"><i data-ico="mas"></i></button>
           <input type="file" id="fichero" multiple hidden>
@@ -98,6 +99,8 @@
         </div>
       </footer>
     </section>
+
+    <div id="panel-subskills" class="panel-subskills"></div>
 
     <section id="vista-agentes" class="vista pagina" hidden>
       <h1>Agentes</h1><p class="sub">Subagentes disponibles para <span class="nombre-asistente">el asistente</span> (globales y del proyecto).</p><div class="rejilla" id="rej-agentes"></div>
@@ -123,10 +126,12 @@
         <label>Modo de permisos de herramientas<select name="permisos"></select>
           <small>auto: decide con un clasificador de seguridad · acceptEdits: acepta ediciones · plan: solo planifica · bypassPermissions: sin ninguna comprobación (peligroso)</small></label>
         <label>Tema<select name="tema"><option value="sistema">Seguir al sistema</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
+        <label>Sugerir la siguiente acción<select name="sugerencias"><option value="si">Sí</option><option value="no">No</option></select>
+          <small>Tras cada respuesta, el cuadro de mensaje muestra en gris lo que el modelo propone a continuación; Tab lo acepta, nunca se envía solo. Se pasa como <code>--prompt-suggestions</code>.</small></label>
         <label>Herramientas del CLI<input name="herramientas" placeholder="vacío: todas · ninguna: solo charla · Read,Grep,Bash: solo esas">
           <small>Se pasa como <code>--tools</code>. «ninguna» quita las herramientas integradas (las MCP siguen) y ahorra unos 22K tokens de esquemas por turno: charlas rápidas o modelos locales con poco contexto.</small></label>
-        <label>Conversaciones en paralelo (tope)<input name="paralelo" type="number" min="1" max="8" placeholder="vacío: automático según la memoria">
-          <small>Turnos simultáneos. Vacío: se calcula del techo de memoria del servicio.</small></label>
+        <label>Servidor de actualizaciones<input name="actualizaciones_servidor" placeholder="http://equipo (vacío: no comprobar)">
+          <small>Al arrancar, la interfaz mira si hay una versión nueva publicada en <code>&lt;servidor&gt;/sd/uiupdate/version.json</code>.</small></label>
         <fieldset class="grupo-voz">
           <legend>Lectura en voz alta</legend>
           <label>Voz<select name="voz"></select>
@@ -145,21 +150,31 @@
 
   <!-- Columna derecha -->
   <aside id="derecha">
-    <div class="tarjeta panel">
-      <div class="cab-panel"><i data-ico="personas"></i><h2>Personalidades</h2>
+    <div class="tarjeta panel plegable" data-panel="personalidades">
+      <div class="cab-panel"><button class="plegar" title="Plegar o desplegar"><span class="chevron"></span></button><i data-ico="personas"></i><h2>Personalidades</h2>
         <span class="info" title="Elige con quién hablas. La personalidad se aplica desde el siguiente mensaje."><i data-ico="info"></i></span></div>
-      <div id="lista-pers"></div>
-      <button id="crear-pers" class="contorno"><i data-ico="mas"></i>Crear personalidad</button>
+      <div class="cuerpo-panel">
+        <div id="lista-pers"></div>
+        <button id="crear-pers" class="contorno"><i data-ico="mas"></i>Crear personalidad</button>
+      </div>
     </div>
-    <div class="tarjeta panel crece">
-      <div class="cab-panel"><i data-ico="carpeta"></i><h2>Proyectos</h2>
+    <div class="tarjeta panel crece plegable" data-panel="proyectos">
+      <div class="cab-panel"><button class="plegar" title="Plegar o desplegar"><span class="chevron"></span></button><i data-ico="carpeta"></i><h2>Proyectos</h2>
         <button id="ordenar-arbol" class="ico-btn" title="Ordenar: evaluar la carpeta y agrupar proyectos y versiones"><i data-ico="ordenar"></i></button>
         <button id="refrescar-arbol" class="ico-btn" title="Refrescar"><i data-ico="refrescar"></i></button></div>
-      <div id="arbol"></div>
-      <div class="pie-arbol">Raíz: <i data-ico="carpeta"></i><span id="raiz-nombre"></span></div>
+      <div class="cuerpo-panel">
+        <div id="arbol"></div>
+        <div class="pie-arbol">Raíz: <i data-ico="carpeta"></i><span id="raiz-nombre"></span></div>
+      </div>
+    </div>
+    <div class="tarjeta panel plegable" data-panel="memoria" id="panel-grafo" hidden>
+      <div class="cab-panel"><button class="plegar" title="Plegar o desplegar"><span class="chevron"></span></button><i data-ico="cerebro"></i><h2>Memoria</h2>
+        <button id="abrir-grafo" class="ico-btn" title="Ver el grafo de memoria en pantalla completa"><i data-ico="lupa"></i></button></div>
+      <div class="cuerpo-panel"><div class="mini-grafo"><iframe id="grafo-mini" title="Grafo de memoria (miniatura)" loading="lazy"></iframe></div></div>
     </div>
   </aside>
 </div>
+<div id="grafo-completo" hidden><iframe id="grafo-grande" title="Grafo de memoria"></iframe></div>
 
 <dialog id="dlg-archivo" class="dialogo grande">
   <header><h3 id="dlg-archivo-titulo"></h3><div>
@@ -215,5 +230,9 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="iconos.js"></script>
 <script src="app.js"></script>
+<script src="agentes.js"></script>
+<script src="acceso.js"></script>
+<script src="canal.js"></script>
+<script src="panel-agentes.js"></script>
 </body>
 </html>

@@ -2,6 +2,59 @@
 
 ## Sin publicar
 
+- **Interfaz (M4): sugerencia de siguiente acción, cajón móvil y capturas**: sugerencia sombreada en el campo de entrada
+  (`--prompt-suggestions true`, evento WS `sugerencia`, ajuste `sugerencias`; Tab/→ la acepta, nunca se envía sola);
+  la plantilla `ui-js/app.js` gana manejador del cajón lateral móvil y el CSS móvil se reordena; nueva captura
+  `ui-referencia/ui-sugerencia.png` y capturas regeneradas.
+- **Plantillas de código + capturas de referencia para la interfaz (M4) y el fondo (M14)** (queja de los
+  betatesters: lo que se generaba era «muy básico» frente a la interfaz y el fondo de referencia; el CSS/HTML
+  ya era casi igual, lo que faltaba era el JS y el pintor, que se reescribían desde la prosa):
+  - `plantillas/ui-js/` (app.js, acceso, agentes, canal, panel-agentes, iconos, logo + README con las
+    librerías de `vendor/`), `plantillas/ui-api.md` (contrato de API: rutas, respuestas, eventos del
+    WebSocket, obligatorio/por módulo) y `plantillas/ui-referencia/` (capturas con datos de demostración).
+    `ui-esqueleto.html` y `ui-estilo.css` sincronizados con la interfaz de referencia (`.aviso-turno`, panel de
+    subskills).
+  - `plantillas/fondo-estado/` (pintar.py, datos.py, fondo_estado.py, config.ejemplo.json, README y captura de
+    referencia). Fuentes activables por `fuentes` en la configuración; el nombre del asistente sale de la
+    configuración.
+  - M4 y M14: se parte de la plantilla (no se reescribe) y nuevo criterio de aceptación «comparación con la
+    referencia» comprobado con el navegador automatizado; M4 añade el criterio «contrato de API».
+  - Excepción explícita a «Sin código» (v3.0): igual que `ui-esqueleto.html` y `revisar-repo.sh`, son datos
+    que el instalador copia y adapta, nunca se ejecutan desde la descarga.
+  - Pendiente al publicar: subir versión de M4 y M14 en MANIFIESTO (las filas nuevas ya llevan 4.2).
+- **Propuestas de los retornos #12, #13 y #14** (cotejadas con los módulos de la v4.1; lo ya recogido no se repite):
+  - M13: número del puerto de descubrimiento (8765, para oír a las 3.7); la respuesta al `sondeo` va también por
+    difusión (`SO_REUSEPORT` en Linux); `hola` por unicast a las semillas; `saltos` inicial 1; límite de anuncios
+    también por `id` y sin destinos de difusión duplicados; `POST /api/agente` fuera de la comprobación de `Origin`;
+    variable solo de pruebas con los puertos a los que difundir; respuesta del vecino como turno nuevo.
+  - M10: regla `allow` `Bash(memoria-grafo:*)` propuesta al instalar y condición del criterio; `revisar` acepta
+    `**Síntoma:**` y viñeta.
+  - M4: el endpoint de archivos sirve Escritorio/Documentos/Descargas; token de pruebas desde el `<meta>`.
+  - M11: CSP del WebSocket por petición; criterio y token de pruebas.
+  - `actualizar.md`: subagentes en primer plano desde la interfaz (5b); «retorno pendiente» (paso 7).
+  - `fases/09-retorno.md`: ruta con `gh` pero sin `git` (2b).
+  - **No llevado a la spec**: variante `terminal` de M12/M13 (Telegram y red de agentes sin M4, #13) y panel de
+    servicios en la app móvil: sin entorno para probarlos aquí; queda como propuesta pendiente de decidir alcance.
+
+- **`actualizar.md`: auditoría del estado completo (apartado 3c)**. El apartado 3b solo cubría módulos
+  opcionales; las fases obligatorias (instrucciones, agentes, skills, ajustes, hooks) seguían comparándose
+  solo por versión, así que un cambio saltado o rechazado antes, o algo que nunca se incorporó con la marca
+  al día, no volvía a aparecer. Ahora, siempre, se compara lo instalado con el kit entero (reglas de la
+  plantilla, agentes/skills esperados, ajustes y hooks, criterios de la Fase 7), con estados
+  `al día`/`falta`/`difiere`/`personalizado`/`rechazado <fecha>`/`falla` y registro de rechazos
+  ampliado a reglas, agentes y ajustes.
+
+- **M12: configuración del canal desde Ajustes**. La spec decía «Ajustes» pero no exigía pantalla, y la
+  implementación de referencia solo tenía la API: el token y los dispositivos autorizados se ponían a mano.
+  Ahora el módulo exige el apartado en la interfaz (token, dispositivos autorizados, intentos con
+  Autorizar/Rechazar/Desautorizar, prueba) y criterios de aceptación recorridos en un navegador real.
+
+- **`actualizar.md`: catálogo de módulos no instalados (apartado 3b)**. Antes, una actualización solo
+  revisaba los apartados que subían de versión o eran nuevos, así que un módulo disponible desde hacía
+  versiones y nunca instalado no se volvía a ofrecer. Ahora, haya o no versión nueva, se lista todo lo
+  del manifiesto que falta, filtrado por perfil y dependencias, ordenado por señales de uso reales
+  y con memoria de lo rechazado (`rechazado <fecha>`) para no insistir.
+
 ## v4.1
 
 - **M14 corregido**: el modo por defecto lee las fuentes y repinta solo cada ~10 min, sin consultar nada
