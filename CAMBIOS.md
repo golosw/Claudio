@@ -21,7 +21,6 @@
     referencia» comprobado con el navegador automatizado; M4 añade el criterio «contrato de API».
   - Excepción explícita a «Sin código» (v3.0): igual que `ui-esqueleto.html` y `revisar-repo.sh`, son datos
     que el instalador copia y adapta, nunca se ejecutan desde la descarga.
-  - Pendiente al publicar: subir versión de M4 y M14 en MANIFIESTO (las filas nuevas ya llevan 4.2).
 - **Propuestas de los retornos #12, #13 y #14** (cotejadas con los módulos de la v4.1; lo ya recogido no se repite):
   - M13: número del puerto de descubrimiento (8765, para oír a las 3.7); la respuesta al `sondeo` va también por
     difusión (`SO_REUSEPORT` en Linux); `hola` por unicast a las semillas; `saltos` inicial 1; límite de anuncios
