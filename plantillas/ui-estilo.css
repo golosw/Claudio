@@ -258,7 +258,7 @@ mark { background: #fde68a; color: inherit; border-radius: 2px; }
 .formulario { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
 .formulario label, .dialogo label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: calc(13px * var(--escala-letra, 1)); }
 .formulario small { font-weight: 400; color: var(--texto-3); }
-input:not([type]), input[type=text], select, textarea { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; background: var(--tarjeta); }
+input:not([type]), input[type=text], input[type=number], select, textarea { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; background: var(--tarjeta); }
 .fila-botones { display: flex; gap: 10px; align-items: center; }
 .primario { background: var(--acento); color: #fff; padding: 8px 18px; border-radius: 8px; }
 .peligro-btn { background: var(--error); color: #fff; padding: 8px 18px; border-radius: 8px; }

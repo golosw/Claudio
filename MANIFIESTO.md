@@ -1,4 +1,4 @@
-# MANIFIESTO — Claudio v4.4
+# MANIFIESTO — Claudio v4.5
 
 Una fila por apartado. La columna **versión** sube cuando cambia el contenido de ese archivo: una
 actualización (`actualizar.md`) compara esta tabla con la de la versión instalada y aplica solo
@@ -30,13 +30,13 @@ del asistente instalado.
 | Plantilla de función aportada | `plantillas/funcion-aportada.md` | 4.4 | obligatorio |
 | Inventario de divergencias (lo propio frente al kit; se copia fuera de la descarga y solo lee) | `plantillas/inventario-divergencias.py` | 4.3 | obligatorio |
 | Comprobación rápida y revisión aplazada (se copia a `<CONFIG>/salud/`; Fase 5 y Fase 7) | `plantillas/comprobar-salud.py` | 4.3 | obligatorio |
-| Actualizar desde el repositorio (y la skill `actualizar`, que se regenera desde él) | `actualizar.md` | 4.4 | obligatorio |
+| Actualizar desde el repositorio (y la skill `actualizar`, que se regenera desde él) | `actualizar.md` | 4.5 | obligatorio |
 | M1 Elevación gráfica y red de seguridad | `modulos/01-elevacion-seguridad.md` | 4.3 | opcional |
 | M2 Navegador automatizable | `modulos/02-navegador.md` | 4.3 | opcional |
 | M3 Personalidades auxiliares | `modulos/03-personalidades.md` | 4.3 | opcional |
 | M4 Interfaz gráfica | `modulos/04-interfaz.md` | 4.4 | opcional |
 | Plantilla de aspecto de la interfaz (HTML) | `plantillas/ui-esqueleto.html` | 4.4 | M4 |
-| Plantilla de aspecto de la interfaz (CSS) | `plantillas/ui-estilo.css` | 4.4 | M4 |
+| Plantilla de aspecto de la interfaz (CSS) | `plantillas/ui-estilo.css` | 4.5 | M4 |
 | Plantilla del front-end de la interfaz (JS) | `plantillas/ui-js/` | 4.4 | M4 |
 | Contrato de API del backend de la interfaz | `plantillas/ui-api.md` | 4.4 | M4 |
 | Capturas de referencia de la interfaz (datos de demostración) | `plantillas/ui-referencia/` | 4.4 | M4 |
@@ -52,7 +52,7 @@ del asistente instalado.
 | M10 Grafo de memoria | `modulos/10-memoria-grafo.md` | 4.4 | opcional |
 | M11 Acceso a la interfaz desde la red local | `modulos/11-acceso-lan.md` | 4.4 | opcional |
 | M12 Canal de mensajería (Telegram) | `modulos/12-canal-mensajeria.md` | 4.4 | opcional |
-| M13 Red de agentes entre instalaciones | `modulos/13-red-agentes.md` | 4.4 | opcional |
+| M13 Red de agentes entre instalaciones | `modulos/13-red-agentes.md` | 4.5 | opcional |
 | M14 Fondo vivo con el estado del asistente | `modulos/14-fondo-estado.md` | 4.3 | opcional |
 | Plantilla del pintor del fondo (Python) y captura de referencia | `plantillas/fondo-estado/` | 4.4 | M14 |
 | M15 Modelos externos | `modulos/15-modelos-externos.md` | 4.4 | opcional |

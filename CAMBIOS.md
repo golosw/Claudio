@@ -1,5 +1,20 @@
 # CAMBIOS
 
+## v4.5
+
+- `actualizar.md`: la lista de plantillas de código permitidas incluye `comprobar-salud.py` y `aviso-delegacion.py`.
+- Los archivos de la v4.4 quedaron marcados como ejecutables; se publican sin ese permiso.
+
+- **M13, respuestas y tope de sobres**: una `respuesta` solo se acepta del agente al que se pidió, con el `flujo`
+  del pedido y una vez (si no, 409 y no abre turno). Cupos separados por IP y minuto (30 pedidos, 30 «parar», 30
+  inválidos o repetidos; la respuesta esperada no tiene cupo); la respuesta y el «parar» se reintentan ante 429, con
+  error visible si no entran; un pedido sin respuesta avisa a la hora (sin abrir turno), acepta la respuesta tardía
+  hasta 24 h y entonces manda «parar»; «Parar» cierra los pendientes del flujo y muestra el fallo si el vecino no
+  contesta. El sobre se recorta para caber en 64 KB (UTF-8). Los sobres que rompen la validación dan 400 y gastan cupo. Si el puerto de
+  otro protocolo coincide con el de descubrimiento, se abre un solo socket (con dos, cada difusión se procesa dos veces).
+- Interfaz (M4, `plantillas/ui-estilo.css`): los campos numéricos de Ajustes («Se considera larga a partir de» y
+  «contexto ocupado al (%)») llevan el mismo estilo que el resto.
+
 ## v4.4
 
 - **El kit ya no trae recetas**: se retiran las recetas base, la opción de adjuntar recetas al informe de
