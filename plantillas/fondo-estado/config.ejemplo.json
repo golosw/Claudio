@@ -1,0 +1,23 @@
+{
+  "asistente": "<ASISTENTE>",
+  "equipo": null,
+  "ancho": 1920,
+  "alto": 1080,
+  "fotogramas": 16,
+  "fps": 8,
+  "sondeo_s": 5,
+  "repintado_max_s": 600,
+  "animar": false,
+  "repintar_al_cambiar": false,
+  "interfaz": "http://127.0.0.1:<PUERTO_INTERFAZ>",
+  "grafo_db": "~/.claude/memoria/grafo.db",
+  "carpeta_proyectos": "<CARPETA_BASE>",
+  "proyectos_mostrados": 14,
+  "excluir_proyectos": ["*-backup-*", "*.bak", "*-copia*", "*.orig"],
+  "reciente_horas": 72,
+  "margen_izquierdo": 84,
+  "reserva_derecha": 300,
+  "discos": {"sistema": "/"},
+  "servicios": [],
+  "fuentes": {"agentes": true, "sesiones": true, "proyectos": true, "grafo": true, "gpu": true}
+}
